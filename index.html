@@ -1,0 +1,2062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090d16">
+<title>Akshat Classes — MCQ Tests</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<!-- MathJax renders LaTeX in questions, choices, and explanations. -->
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$', '$$'], ['\\[', '\\]']],
+      processEscapes: true
+    },
+    options: { skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code'] },
+    startup: { typeset: false }
+  };
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+  :root {
+    color-scheme: dark;
+    --page: #090d16;
+    --surface: #111827;
+    --raised: #182235;
+    --line: #29364b;
+    --text: #e5eaf3;
+    --muted: #a4b0c2;
+    --blue: #60a5fa;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Inter, sans-serif;
+    background: var(--page) !important;
+    color: var(--text) !important;
+  }
+
+  header, .bg-white { background: var(--surface) !important; }
+  [class~="bg-gray-50"], [class~="bg-gray-100"],
+  [class~="bg-blue-50"], [class~="bg-blue-100"],
+  [class~="bg-green-50"], [class~="bg-green-100"],
+  [class~="bg-red-50"], [class~="bg-red-100"] {
+    background: var(--raised) !important;
+  }
+  [class~="text-gray-900"], [class~="text-gray-800"],
+  [class~="text-gray-700"], [class~="text-gray-600"],
+  [class~="text-gray-500"], [class~="text-blue-800"],
+  [class~="text-blue-900"] { color: var(--text) !important; }
+  [class~="border-gray-100"], [class~="border-gray-200"],
+  [class~="border-blue-100"], [class~="divide-gray-100"] {
+    border-color: var(--line) !important;
+  }
+
+  button:focus-visible, input:focus-visible {
+    outline: 3px solid #93c5fd !important;
+    outline-offset: 3px;
+  }
+
+  .choice.selected {
+    background: #1e3a5f !important;
+    border-color: var(--blue) !important;
+  }
+
+  .timer-warning { color: #fca5a5 !important; }
+
+  .attempt-watermark {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    overflow: hidden;
+    display: none;
+    align-content: space-around;
+    justify-items: center;
+  }
+  body.is-testing .attempt-watermark { display: grid; }
+  .attempt-watermark span {
+    transform: rotate(-24deg);
+    color: rgb(180 200 230 / 9%);
+    font-size: clamp(1.2rem, 4vw, 2.8rem);
+    font-weight: 800;
+    letter-spacing: .14em;
+    white-space: nowrap;
+    user-select: none;
+  }
+  #timer-box { text-align: right; line-height: 1.25; }
+  #question-clock-label { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); }
+
+  /* Let long equations scroll within the screen instead of being clipped. */
+  .math-content { min-width: 0; overflow-wrap: anywhere; }
+  .math-content .mjx-container { color: var(--text); max-width: 100%; }
+  .math-content .mjx-container[display="true"] {
+    max-width: 100%; overflow-x: auto; overflow-y: hidden;
+    padding: .2rem 0 .4rem; scrollbar-width: thin;
+  }
+
+  @media (max-width: 480px) {
+    #test-view button { min-height: 44px; }
+  }
+</style>
+</head>
+
+<body class="antialiased">
+<div class="attempt-watermark" aria-hidden="true">
+  <span>AKSHAT CLASSES • TEST IN PROGRESS</span>
+  <span>AKSHAT CLASSES • TEST IN PROGRESS</span>
+  <span>AKSHAT CLASSES • TEST IN PROGRESS</span>
+</div>
+<header class="sticky top-0 z-10 border-b border-gray-200">
+  <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
+    <h1 class="text-xl font-extrabold text-blue-400">Akshat Classes</h1>
+    <div id="timer-box" class="hidden rounded-full border border-gray-200 px-3 py-2 font-bold">
+      <span id="question-clock-label">Question time left</span>
+      <span id="timer">00:20</span>
+    </div>
+  </div>
+</header>
+
+<main class="max-w-4xl mx-auto px-4 py-7 sm:py-10">
+  <section id="home-view">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6 sm:p-10 text-center">
+      <p class="text-blue-400 text-sm font-bold uppercase tracking-widest">Practice and learn</p>
+      <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold">Welcome to Akshat Classes</h2>
+      <p class="mt-3 text-gray-500">Choose a topic to begin your test.</p>
+    </div>
+
+    <div class="mt-8 flex items-center justify-between gap-3">
+      <h2 class="text-2xl font-bold">Available quizzes</h2>
+      <span id="topic-count" class="text-sm text-gray-500"></span>
+    </div>
+    <div id="topics" class="mt-4 grid gap-4 sm:grid-cols-2"></div>
+
+    <section class="mt-10 rounded-2xl border border-gray-200 bg-white p-5 sm:p-7">
+      <div class="flex items-center justify-between gap-3">
+        <h2 class="text-xl font-bold">Results history</h2>
+        <button id="clear-results" class="text-sm text-blue-400 underline">Clear results</button>
+      </div>
+      <div id="results" class="mt-4"></div>
+      <p class="mt-4 text-xs text-gray-500">
+        Results are saved only in this browser on this device.
+      </p>
+    </section>
+  </section>
+
+  <section id="test-view" class="hidden">
+    <div class="mb-5 flex items-center justify-between">
+      <button id="back-home" class="text-blue-400 underline">Back to home</button>
+      <span id="topic-title" class="font-bold"></span>
+    </div>
+
+    <div class="rounded-2xl border border-gray-200 bg-white p-5 sm:p-8">
+      <div class="flex justify-between text-sm text-gray-500">
+        <span id="question-count"></span>
+        <span id="answered-count"></span>
+      </div>
+      <div class="mt-3 h-2 overflow-hidden rounded-full bg-gray-200">
+        <div id="progress" class="h-full bg-blue-500 transition-all"></div>
+      </div>
+
+      <nav id="question-nav" class="my-5 flex flex-wrap gap-2" aria-label="Choose question"></nav>
+
+      <p id="question-text" class="mb-5 text-lg font-bold leading-relaxed"></p>
+      <p id="question-time-hint" class="mb-4 rounded-lg bg-gray-100 p-3 text-sm text-gray-500" aria-live="polite"></p>
+      <div id="choices" class="grid gap-3"></div>
+
+      <div class="mt-7 flex justify-between gap-3 border-t border-gray-200 pt-5">
+        <button id="previous" class="rounded-xl bg-gray-100 px-5 py-3">Previous</button>
+        <div class="flex gap-3">
+          <button id="next" class="rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">Next</button>
+          <button id="submit" class="hidden rounded-xl bg-green-700 px-5 py-3 font-bold text-white">Submit test</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="review-view" class="hidden">
+    <div class="rounded-2xl border border-gray-200 bg-white p-6">
+      <p class="text-sm font-bold uppercase tracking-widest text-blue-400">Test complete</p>
+      <h2 id="review-title" class="mt-2 text-3xl font-extrabold"></h2>
+      <p id="score" class="mt-3 text-xl font-bold"></p>
+      <p id="pass-status" class="mt-4 inline-block rounded-xl px-4 py-3 font-extrabold" role="status"></p>
+      <div id="review-questions" class="mt-6 grid gap-4"></div>
+      <button id="return-home" class="mt-6 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">
+        Return to home
+      </button>
+    </div>
+  </section>
+</main>
+
+<dialog id="start-dialog" class="w-[min(92vw,440px)] rounded-2xl border border-gray-200 bg-white p-6 text-white backdrop:bg-black/70">
+  <h2 id="dialog-title" class="text-2xl font-extrabold"></h2>
+  <p id="dialog-info" class="mt-3 text-gray-500"></p>
+  <p class="mt-4 rounded-xl bg-gray-100 p-3 text-sm text-gray-500">
+    Spend at least 20 seconds viewing each question before its answers unlock. After that, there is no time limit. You can jump between question numbers. Correct: +4 marks · Wrong: −1 mark.
+  </p>
+  <div class="mt-6 flex justify-end gap-3">
+    <button id="cancel-start" class="rounded-xl bg-gray-100 px-4 py-3">Cancel</button>
+    <button id="start-test" class="rounded-xl bg-blue-600 px-4 py-3 font-bold text-white">Start Test</button>
+  </div>
+</dialog>
+
+<script>
+const quizData = {
+  topics: [
+  
+{
+  "id": "magnetic_effects_of_electric_current_class10",
+  "title": "Magnetic Effects of Electric Current - CBSE Class 10",
+  "minutes": 45,
+  "questions": [
+    {
+      "text": "Inside a bar magnet, the direction of magnetic field lines is:",
+      "choices": [
+        "From north pole to south pole",
+        "From south pole to north pole",
+        "From the centre to the poles",
+        "Random with no fixed direction"
+      ],
+      "answer": 1,
+      "explanation": "Outside the magnet, field lines emerge from the north pole and merge at the south pole. Inside the magnet, they travel from the south pole to the north pole, forming closed continuous loops."
+    },
+    {
+      "text": "Which rule is used to determine the direction of the magnetic field around a straight current-carrying conductor?",
+      "choices": [
+        "Fleming's Left-Hand Rule",
+        "Right-Hand Thumb Rule",
+        "Fleming's Right-Hand Rule",
+        "Ampere's Swimming Rule"
+      ],
+      "answer": 1,
+      "explanation": "Maxwell's Right-Hand Thumb Rule states that if you point the thumb in the direction of current, the curled fingers give the direction of the concentric magnetic field lines."
+    },
+    {
+      "text": "The magnetic field lines inside a long current-carrying solenoid are:",
+      "choices": [
+        "Circular",
+        "Parabolic",
+        "Parallel straight lines",
+        "Converging towards the centre"
+      ],
+      "answer": 2,
+      "explanation": "Parallel, equidistant straight lines inside a solenoid indicate that the magnetic field is uniform at all points within the solenoid."
+    },
+    {
+      "text": "The strength of the magnetic field inside a long current-carrying solenoid does NOT depend on:",
+      "choices": [
+        "Magnitude of the electric current",
+        "Number of turns per unit length",
+        "Nature of the core material",
+        "Radius of the solenoid turns"
+      ],
+      "answer": 3,
+      "explanation": "The field inside an ideal long solenoid is uniform and given by B = μ₀ni (or μni), which depends on current, turns density, and core permeability, but is independent of its radius/cross-sectional area."
+    },
+    {
+      "text": "The commercial electric motor uses which material as its core around which the coil is wound?",
+      "choices": [
+        "Soft iron core",
+        "Steel core",
+        "Alnico core",
+        "Copper core"
+      ],
+      "answer": 0,
+      "explanation": "A soft iron core increases the strength of the magnetic field because of its high magnetic permeability and low retentivity."
+    },
+    {
+      "text": "In Fleming's Left-Hand Rule, the forefinger represents the direction of:",
+      "choices": [
+        "Motion or force acting on the conductor",
+        "Electric current",
+        "Magnetic field",
+        "Induced voltage"
+      ],
+      "answer": 2,
+      "explanation": "In Fleming's Left-Hand Rule: Forefinger represents the Magnetic Field, the Middle finger points in the direction of Current, and the Thumb points in the direction of Force (Motion)."
+    },
+    {
+      "text": "The phenomenon of electromagnetic induction is:",
+      "choices": [
+        "The process of charging a body",
+        "The process of generating a magnetic field due to current passing through a coil",
+        "Producing induced current in a coil due to relative motion between a magnet and the coil",
+        "The process of rotating a coil in an electric motor"
+      ],
+      "answer": 2,
+      "explanation": "Electromagnetic induction (discovered by Michael Faraday) is the production of an induced electromotive force and current in a closed loop exposed to a changing magnetic flux."
+    },
+    {
+      "text": "The frequency of alternating current (AC) supplied for domestic use in India is:",
+      "choices": [
+        "0 Hz",
+        "50 Hz",
+        "60 Hz",
+        "100 Hz"
+      ],
+      "answer": 1,
+      "explanation": "In India, domestic alternating current changes direction every 1/100 second, completing 50 full cycles in one second (50 Hz frequency at 220 V)."
+    },
+    {
+      "text": "An electric fuse wire used in household circuits must possess:",
+      "choices": [
+        "High melting point and high resistance",
+        "Low melting point and low resistance",
+        "Low melting point and high resistance",
+        "High melting point and low resistance"
+      ],
+      "answer": 2,
+      "explanation": "A fuse wire has relatively high resistance so that excess current generates sufficient heat (H = I²Rt), and a low melting point so it breaks the circuit promptly before appliances get damaged."
+    },
+    {
+      "text": "Which colour insulation is conventionally used for the live wire in domestic electric wiring in India?",
+      "choices": [
+        "Green",
+        "Black",
+        "Red (or Brown)",
+        "Yellow"
+      ],
+      "answer": 2,
+      "explanation": "According to standard domestic electrical colour coding, the live wire is red (or brown), the neutral wire is black (or light blue), and the earth wire is green (or yellow-green)."
+    },
+    {
+      "text": "A positively charged alpha particle projected towards the west is deflected towards the north by a magnetic field. The direction of the magnetic field is:",
+      "choices": [
+        "Towards South",
+        "Towards East",
+        "Downwards",
+        "Upwards"
+      ],
+      "answer": 3,
+      "explanation": "Current is in the direction of positive charge (West). Force is towards North. Applying Fleming's Left-Hand Rule: Middle finger = West, Thumb = North; the Forefinger points vertically upwards."
+    },
+    {
+      "text": "Two magnetic field lines never intersect each other because:",
+      "choices": [
+        "They are closed concentric curves",
+        "The magnetic field is always uniform",
+        "At the point of intersection, a compass needle would point in two different directions simultaneously",
+        "They carry like magnetic charges and repel"
+      ],
+      "answer": 2,
+      "explanation": "The tangent at any point on a field line gives the direction of the magnetic field. If two lines intersect, there would be two tangents, meaning two conflicting directions of magnetic field at one point, which is physically impossible."
+    },
+    {
+      "text": "A constant current flows horizontally in a straight wire from South to North. The direction of the magnetic field at a point directly above the wire is:",
+      "choices": [
+        "Towards North",
+        "Towards South",
+        "Towards East",
+        "Towards West"
+      ],
+      "answer": 2,
+      "explanation": "Pointing the right-hand thumb towards North (direction of current), your fingers curl over the wire and point towards the East above the conductor."
+    },
+    {
+      "text": "A proton enters a uniform magnetic field at right angles to it. Which of the following properties of the proton will change?",
+      "choices": [
+        "Mass only",
+        "Speed only",
+        "Velocity and Momentum",
+        "Kinetic energy only"
+      ],
+      "answer": 2,
+      "explanation": "The magnetic force acts perpendicular to the velocity, doing zero work. Thus, speed and kinetic energy remain constant, but the direction of motion continuously changes, altering both velocity and momentum."
+    },
+    {
+      "text": "When a straight conductor of length L carrying current I is placed parallel to a uniform magnetic field B, the magnitude of the magnetic force experienced by it is:",
+      "choices": [
+        "Zero",
+        "BIL",
+        "B / (IL)",
+        "BIL / 2"
+      ],
+      "answer": 0,
+      "explanation": "The magnetic force on a current-carrying wire is F = BIL sin(θ). When the conductor is parallel to the magnetic field, θ = 0°, so sin(0°) = 0, giving F = 0."
+    },
+    {
+      "text": "A circular loop carrying clockwise current lies flat on a horizontal table. The direction of the magnetic field produced at the center of the loop is:",
+      "choices": [
+        "Vertically upwards",
+        "Vertically downwards",
+        "Towards the northern edge",
+        "Parallel to the tabletop"
+      ],
+      "answer": 1,
+      "explanation": "By the Clock Rule (or Right-Hand Thumb Rule), a clockwise current corresponds to a South magnetic pole, meaning field lines point inwards/downwards into the table."
+    },
+    {
+      "text": "Overloading in a household electric circuit occurs when:",
+      "choices": [
+        "The live wire and neutral wire come in direct contact",
+        "Too many high-power electrical appliances are operated simultaneously on a single circuit",
+        "The earth wire gets disconnected from the distribution box",
+        "Both (a) and (b)"
+      ],
+      "answer": 3,
+      "explanation": "Overloading occurs either accidentally when the live and neutral wires touch directly (causing short-circuiting with extreme current) or deliberately when too many appliances are connected at once, drawing current beyond the safe rating."
+    },
+    {
+      "text": "What is the primary function of the split-ring commutator in a direct current (DC) electric motor?",
+      "choices": [
+        "To increase the rotational speed of the armature",
+        "To reverse the direction of current in the coil every half-rotation",
+        "To prevent spark formation at the carbon brushes",
+        "To convert mechanical energy into electrical energy"
+      ],
+      "answer": 1,
+      "explanation": "The split-ring commutator reverses the direction of current flowing through the coil halves every half cycle (180°), ensuring that the torque continues in the same rotational sense."
+    },
+    {
+      "text": "In a household circuit, high-power appliances (e.g., geysers, air conditioners) and low-power appliances (e.g., bulbs, fans) are connected in two separate circuits rated respectively at:",
+      "choices": [
+        "5 A and 15 A",
+        "15 A and 5 A",
+        "10 A and 20 A",
+        "2 A and 10 A"
+      ],
+      "answer": 1,
+      "explanation": "Standard domestic circuits use two lines: a 15 A circuit for heavy load appliances requiring higher current ratings, and a 5 A circuit for low-power appliances."
+    },
+    {
+      "text": "A magnetic compass is placed near a current-carrying straight wire. If the compass is moved farther away from the wire, the deflection of its needle:",
+      "choices": [
+        "Increases",
+        "Decreases",
+        "Remains unchanged",
+        "First increases then decreases"
+      ],
+      "answer": 1,
+      "explanation": "The magnetic field B produced by a straight conductor is inversely proportional to the distance r (B ∝ 1/r). Increasing distance reduces field strength, decreasing needle deflection."
+    },
+    {
+      "text": "Which of the following represents the correct order of materials when designing the core of an electromagnet versus a permanent magnet?",
+      "choices": [
+        "Electromagnet: Steel; Permanent magnet: Soft Iron",
+        "Electromagnet: Soft Iron; Permanent magnet: Alnico/Steel",
+        "Electromagnet: Copper; Permanent magnet: Brass",
+        "Electromagnet: Aluminum; Permanent magnet: Soft Iron"
+      ],
+      "answer": 1,
+      "explanation": "Soft iron is easily magnetized and quickly loses magnetism when current stops (high permeability, low retentivity). Permanent magnets need materials like steel or Alnico that retain magnetism strongly."
+    },
+    {
+      "text": "An electron enters a magnetic field directed perpendicularly into the page. If the electron travels from bottom to top, the magnetic force acts:",
+      "choices": [
+        "Towards the left",
+        "Towards the right",
+        "Out of the page",
+        "Into the page"
+      ],
+      "answer": 1,
+      "explanation": "Current is opposite to electron motion (downwards). Magnetic field is into the page. Using Fleming's Left-Hand Rule: Forefinger (Field) = into page, Middle finger (Current) = down, Thumb (Force) points towards the Right."
+    },
+    {
+      "text": "Why are domestic electric appliances connected in parallel rather than in series?",
+      "choices": [
+        "Parallel connection increases the overall equivalent resistance",
+        "If one appliance fails, other appliances continue to operate independently with the full mains voltage",
+        "Current remains identical through every appliance",
+        "Parallel connection avoids the need for an earth wire"
+      ],
+      "answer": 1,
+      "explanation": "In parallel, each appliance receives the full supply voltage (220 V), has its own switch, and a fault in one does not break the circuit for the others."
+    },
+    {
+      "text": "A cylindrical copper coil is connected to a sensitive galvanometer. When a bar magnet is pushed rapidly into the coil, the needle deflects. If the magnet is held stationary inside the coil:",
+      "choices": [
+        "The deflection increases to a maximum value",
+        "The deflection reverses direction",
+        "The deflection drops to zero",
+        "The needle oscillates continuously"
+      ],
+      "answer": 2,
+      "explanation": "Induced EMF is generated only when there is a change in the magnetic flux linked with the coil. When the magnet is stationary, rate of change of flux is zero, so induced current is zero."
+    },
+    {
+      "text": "The metallic casing of an electrical appliance is connected to the earth wire to:",
+      "choices": [
+        "Provide extra current to make the appliance run faster",
+        "Prevent overloading by balancing voltage variations",
+        "Provide a low-resistance path for leakage current to prevent electric shocks",
+        "Reduce monthly power consumption"
+      ],
+      "answer": 2,
+      "explanation": "Earthing ensures that any live wire leakage to the metal body passes safely into the ground via a low-resistance route, blowing the fuse and saving the user from severe shock."
+    },
+    {
+      "text": "A student winds insulated copper wire around an iron nail and connects it to a 9V battery with a rheostat. To double the magnetic field strength of this electromagnet, the student should:",
+      "choices": [
+        "Double the length of the nail keeping turns unchanged",
+        "Double the number of turns and double the resistance of the rheostat",
+        "Double the number of turns while maintaining the same current",
+        "Replace the iron nail with a wooden rod"
+      ],
+      "answer": 2,
+      "explanation": "Magnetic field strength of a solenoid/electromagnet is directly proportional to the number of turns (N) and current (I). Doubling N while keeping current constant directly doubles the magnetic field (B ∝ N × I)."
+    },
+    {
+      "text": "An electric iron rated 2 kW, 220 V is connected to a 220 V domestic circuit protected by a 5 A fuse. What will happen when the iron is turned on?",
+      "choices": [
+        "The iron will heat up normally without issue",
+        "The iron will operate at half of its rated power output",
+        "The fuse wire will melt and interrupt the circuit immediately",
+        "The appliance will emit sparks and suffer motor damage"
+      ],
+      "answer": 2,
+      "explanation": "Current drawn I = P / V = 2000 W / 220 V ≈ 9.09 A. Since 9.09 A significantly exceeds the 5 A rating of the fuse, the fuse will melt due to excessive Joule heating and break the circuit."
+    },
+    {
+      "text": "Two circular coils A and B are placed close to each other. When the switch in coil A is closed, a momentary deflection is observed in the galvanometer attached to coil B. If the switch remains closed:",
+      "choices": [
+        "Galvanometer shows constant deflection in the same direction",
+        "Galvanometer needle returns to zero",
+        "Galvanometer shows continuous harmonic vibrations",
+        "Galvanometer deflects permanently to the opposite side"
+      ],
+      "answer": 1,
+      "explanation": "When the switch is just closed, current grows from 0 to max, causing a changing magnetic field that induces a transient current in coil B. Once current becomes steady, magnetic field is constant (dΦ/dt = 0), so induced current drops to zero."
+    },
+    {
+      "text": "An electron beam travels horizontally from East to West. It passes through a uniform magnetic field directed vertically downwards. The beam will be deflected towards:",
+      "choices": [
+        "North",
+        "South",
+        "Upwards",
+        "Downwards"
+      ],
+      "answer": 1,
+      "explanation": "Electron travels East to West, so conventional current is West to East (Middle finger). Magnetic field is downwards (Forefinger). Applying Fleming's Left-Hand Rule, the Thumb points towards the South."
+    },
+    {
+      "text": "A student places a rectangular loop carrying current in a uniform magnetic field. Which statement correctly describes the net forces and torque acting on the loop?",
+      "choices": [
+        "Net force is non-zero, net torque is zero",
+        "Net force is zero, but net torque can be non-zero",
+        "Both net force and net torque are always zero",
+        "Both net force and net torque are always non-zero"
+      ],
+      "answer": 1,
+      "explanation": "In a uniform magnetic field, the opposite sides of the loop experience equal and opposite forces, making net translational force zero. However, because their lines of action do not coincide, they create a couple (torque) that causes rotation."
+    },
+    {
+      "text": "Assertion (A): It is dangerous to touch the live wire of a 220 V supply, but birds sitting on a single bare overhead high-voltage transmission wire do not get electrocuted.\nReason (R): Current flows through an organism only when there is a potential difference across points of its body.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "A bird stands on a single wire with both feet at virtually the same electric potential (ΔV ≈ 0), so no current passes through its body. A human touching the live wire while standing on the ground completes a circuit with a 220 V drop, causing severe electric shock."
+    },
+    {
+      "text": "A wire is bent into a circular loop of radius R carrying current I. If the wire is rewound into a loop of 2 turns carrying the same current I, the magnetic field at the centre becomes:",
+      "choices": [
+        "Twice the original value",
+        "Four times the original value",
+        "Half of the original value",
+        "Same as before"
+      ],
+      "answer": 1,
+      "explanation": "Original field B₁ ∝ 1/R. When rewound into 2 turns (N = 2), the new radius is R' = R/2 because total length is constant (2πR = 2 × 2πR'). The new field B₂ ∝ N / R' = 2 / (R/2) = 4 × (1/R) = 4 B₁."
+    },
+    {
+      "text": "An electric safety device called MCB (Miniature Circuit Breaker) automatically turns off during abnormal electrical surges. Its working principle is primarily based on:",
+      "choices": [
+        "Chemical effect of electric current only",
+        "Magnetic effect and thermal effect of electric current",
+        "Electrochemical decomposition",
+        "Electrostatic induction"
+      ],
+      "answer": 1,
+      "explanation": "Modern MCBs utilize an electromagnet (magnetic effect) for instantaneous tripping during short circuits and a bimetallic strip (thermal heating effect) for sustained overloads."
+    },
+    {
+      "text": "Assertion (A): The magnetic field strength at the ends of a finite current-carrying solenoid is approximately half of that at its centre.\nReason (R): The magnetic field lines diverge as they emerge from the open ends of the solenoid.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "At the ends of a finite solenoid, field lines spread out into space, spreading the flux over twice the cross-sectional area compared to the tightly bound uniform interior, resulting in B_end ≈ B_centre / 2."
+    },
+    {
+      "text": "A copper ring is held horizontally and a bar magnet is dropped vertically through the ring with its North pole facing downwards. As it falls through, the acceleration of the magnet is:",
+      "choices": [
+        "Equal to g at all times",
+        "Greater than g",
+        "Less than g",
+        "Zero"
+      ],
+      "answer": 2,
+      "explanation": "By Lenz's Law, the induced current in the ring creates a magnetic field that opposes the cause producing it. The upper face acquires a North pole, repelling the incoming North pole and creating an upward opposing force, so acceleration a < g."
+    },
+    {
+      "text": "A researcher wants to detect whether an enclosed black box contains a permanent bar magnet or a current-carrying solenoid without opening it. Which method could provide a definitive distinction?",
+      "choices": [
+        "Testing with an external iron needle",
+        "Observing whether the field disappears when external battery terminals to the box are disconnected",
+        "Measuring field lines outside the box with a compass",
+        "Checking if it aligns along the geographic North-South direction when suspended"
+      ],
+      "answer": 1,
+      "explanation": "Both bar magnets and solenoids produce nearly identical dipole magnetic field patterns externally. The definitive difference is that a solenoid's magnetism is temporary and ceases when the current supply is interrupted."
+    },
+    {
+      "text": "A current of 10 A flows through a horizontal power transmission cable suspended 5 m above the ground from West to East. What is the direction of the magnetic field produced by this wire on the ground directly below it?",
+      "choices": [
+        "North to South",
+        "South to North",
+        "West to East",
+        "Vertically upwards"
+      ],
+      "answer": 0,
+      "explanation": "Using the Right-Hand Thumb Rule: Point your right thumb towards the East (direction of current). Below the wire, your curled fingers point horizontally towards the South (from North to South)."
+    },
+    {
+      "text": "An electric drill with a metal body is plugged into a 3-pin socket where the earth wire was left disconnected by a technician. An internal fault causes the live conductor to touch the metal casing. What will occur?",
+      "choices": [
+        "The circuit fuse will instantly blow to prevent hazard",
+        "The casing reaches 220 V, and any user touching it will receive a dangerous electric shock",
+        "The drill stops working immediately without posing any hazard",
+        "The neutral wire automatically carries all the excess fault current to ground"
+      ],
+      "answer": 1,
+      "explanation": "Without the low-resistance earth wire, fault current cannot rush to ground to trip the breaker or melt the fuse. The metallic casing stays energized at the full 220 V mains potential, posing a severe electric shock hazard to anyone who touches it."
+    },
+    {
+      "text": "A magnetic field exists in a region directed into the plane of the paper. A beam consisting of alpha particles, beta particles, and gamma rays enters this field from the left. Which component will be deflected downwards?",
+      "choices": [
+        "Alpha particles",
+        "Beta particles",
+        "Gamma rays",
+        "Both alpha and beta particles"
+      ],
+      "answer": 1,
+      "explanation": "Beta particles are negatively charged electrons moving left-to-right, so conventional current is to the left. Applying Fleming's Left-Hand Rule: Forefinger (Field) = into page, Middle finger (Current) = left; Thumb (Force) points downward. (Alpha particles deflect upward; gamma rays are neutral and pass undeflected)."
+    },
+    {
+      "text": "A circular wire loop carrying current I is placed in the plane of the page. An external magnetic field is applied perpendicular to and pointing out of the page. If the loop expands outward symmetrically in all directions, what can be inferred about the current in the loop?",
+      "choices": [
+        "The current flows clockwise",
+        "The current flows counter-clockwise",
+        "No current is flowing through the loop",
+        "The current must be alternating with frequency 50 Hz"
+      ],
+      "answer": 1,
+      "explanation": "For the loop to expand radially outward, the magnetic force on every wire segment must point outwards from the center. Using Fleming's Left-Hand Rule with B pointing out of the page and Force pointing radially outward, the current must flow counter-clockwise along the perimeter."
+    }
+  ]
+},
+
+{
+  "id": "human_eye_and_colourful_world_class10",
+  "title": "The Human Eye and the Colourful World - CBSE Class 10",
+  "minutes": 45,
+  "questions": [
+    {
+      "text": "The change in the focal length of an eye lens is caused by the action of the:",
+      "choices": [
+        "Pupil",
+        "Retina",
+        "Ciliary muscles",
+        "Iris"
+      ],
+      "answer": 2,
+      "explanation": "Ciliary muscles relax and contract to alter the curvature of the crystalline eye lens, thereby adjusting its focal length to focus on objects at varying distances (power of accommodation)."
+    },
+    {
+      "text": "The least distance of distinct vision for a young adult with normal vision is about:",
+      "choices": [
+        "25 m",
+        "2.5 cm",
+        "25 cm",
+        "2.5 m"
+      ],
+      "answer": 2,
+      "explanation": "The near point of a normal human eye is approximately 25 cm. Bringing an object closer than this causes strain on the ciliary muscles and blurs the image."
+    },
+    {
+      "text": "Which component of the eye controls the amount of light entering it by adjusting the size of the pupil?",
+      "choices": [
+        "Cornea",
+        "Iris",
+        "Crystalline lens",
+        "Optic nerve"
+      ],
+      "answer": 1,
+      "explanation": "The iris is a dark muscular diaphragm behind the cornea that regulates the size of the pupil, controlling light entry into the eye."
+    },
+    {
+      "text": "A person suffering from myopia (near-sightedness) can be corrected by using spectacles fitted with a:",
+      "choices": [
+        "Convex lens",
+        "Concave lens",
+        "Bifocal lens",
+        "Cylindrical lens"
+      ],
+      "answer": 1,
+      "explanation": "A concave lens diverges incoming rays before they enter the eye, pushing the focal plane backward onto the retina instead of in front of it."
+    },
+    {
+      "text": "The splitting of white light into its component spectrum of colours when passing through a prism is called:",
+      "choices": [
+        "Refraction",
+        "Reflection",
+        "Dispersion",
+        "Scattering"
+      ],
+      "answer": 2,
+      "explanation": "Dispersion occurs because different colours of light travel at different speeds through the prism material, bending through distinct angles."
+    },
+    {
+      "text": "Which colour of white light suffers the maximum deviation when passing through a glass prism?",
+      "choices": [
+        "Red",
+        "Yellow",
+        "Green",
+        "Violet"
+      ],
+      "answer": 3,
+      "explanation": "Violet has the shortest wavelength in the visible spectrum and slows down the most in glass, resulting in the highest refractive index and maximum deviation."
+    },
+    {
+      "text": "The twinkling of stars at night is primarily caused by:",
+      "choices": [
+        "Periodic internal variations in the star's energy output",
+        "Atmospheric refraction of starlight through air layers of varying optical densities",
+        "Dispersion of light by moisture in the upper atmosphere",
+        "Scattering of starlight by dust particles"
+      ],
+      "answer": 1,
+      "explanation": "Continuous movement and fluctuating temperatures in atmospheric air layers cause the effective refractive index to vary dynamically, shifting the apparent position and intensity of point-sized starlight."
+    },
+    {
+      "text": "The clear sky appears blue because:",
+      "choices": [
+        "Blue light is absorbed by the atmosphere",
+        "Red light has a shorter wavelength and scatters more",
+        "Molecules of air scatter blue light of shorter wavelength much more strongly than red light",
+        "Ultraviolet radiation converts into blue light"
+      ],
+      "answer": 2,
+      "explanation": "According to Rayleigh scattering, the intensity of scattered light is inversely proportional to the fourth power of wavelength ($I \\propto 1/\\lambda^4$), causing shorter blue wavelengths to scatter far more intensely."
+    },
+    {
+      "text": "The defect of vision arising due to the gradual weakening of ciliary muscles and diminishing flexibility of the eye lens with aging is:",
+      "choices": [
+        "Hypermetropia",
+        "Myopia",
+        "Presbyopia",
+        "Astigmatism"
+      ],
+      "answer": 2,
+      "explanation": "Presbyopia is old-age hypermetropia where the eye's power of accommodation decreases over time, commonly requiring bifocal lenses."
+    },
+    {
+      "text": "During the formation of a primary rainbow, water droplets suspended in the air act like tiny prisms that cause:",
+      "choices": [
+        "Dispersion and total internal reflection only",
+        "Refraction and dispersion, internal reflection, and final refraction",
+        "Scattering and diffraction only",
+        "Double total internal reflection without refraction"
+      ],
+      "answer": 1,
+      "explanation": "Sunlight enters a droplet (refraction + dispersion), reflects off the inner back surface (internal reflection), and exits the droplet (refraction again) toward the observer."
+    },
+    {
+      "text": "A student cannot see clearly objects kept beyond 1.5 m. The nature and focal length of the corrective lens required is:",
+      "choices": [
+        "Convex lens, $f = +1.5\\text{ m}$",
+        "Concave lens, $f = -1.5\\text{ m}$",
+        "Concave lens, $f = -0.67\\text{ m}$",
+        "Convex lens, $f = +0.67\\text{ m}$"
+      ],
+      "answer": 1,
+      "explanation": "For a myopic eye, the lens must form an image of an object at infinity ($u = -\\infty$) at the far point ($v = -1.5\\text{ m}$). Using $1/f = 1/v - 1/u$, $1/f = 1/(-1.5) - 0 \\implies f = -1.5\\text{ m}$ (concave lens)."
+    },
+    {
+      "text": "A person cannot read a newspaper comfortably unless it is held at 50 cm. What power of lens is needed to correct this condition to normal near point (25 cm)?",
+      "choices": [
+        "+2.0 D",
+        "-2.0 D",
+        "+4.0 D",
+        "-4.0 D"
+      ],
+      "answer": 0,
+      "explanation": "Here, object distance $u = -25\\text{ cm} = -0.25\\text{ m}$, and image distance $v = -50\\text{ cm} = -0.5\\text{ m}$. Using $1/f = 1/v - 1/u = -2 - (-4) = +2\\text{ m}^{-1}$. Thus power $P = 1/f = +2.0\\text{ D}$."
+    },
+    {
+      "text": "The Sun appears reddish early in the morning and at sunset because:",
+      "choices": [
+        "The Sun emits predominantly red wavelengths at dawn and dusk",
+        "Light travels a longer atmospheric path, scattering away shorter wavelengths and leaving mainly longer red wavelengths to reach the eye",
+        "Atmospheric moisture absorbs all yellow and orange light",
+        "Total internal reflection in air layers filters out blue components"
+      ],
+      "answer": 1,
+      "explanation": "Near the horizon, sunlight traverses a substantially thicker layer of the atmosphere. Shorter wavelengths (blue/violet) scatter out of the line of sight, allowing predominantly longer red wavelengths to reach the observer."
+    },
+    {
+      "text": "Why do planets not twinkle like stars?",
+      "choices": [
+        "Planets are significantly hotter than stars",
+        "Planets act as extended sources composed of numerous point sources whose fluctuating intensities average out to zero",
+        "Planetary light is monochromatic and immune to refraction",
+        "Planets lie outside the Earth's refracting atmosphere"
+      ],
+      "answer": 1,
+      "explanation": "Because planets are closer to Earth, they act as extended disc sources. The total variation in light intensity from all individual points averages out to zero, nullifying the twinkling effect."
+    },
+    {
+      "text": "The danger signal lights installed at the top of tall buildings and traffic signals are red because:",
+      "choices": [
+        "Red light has the highest refractive index in air",
+        "Red light has the longest visible wavelength and is scattered the least by fog or smoke",
+        "The human eye has cone cells sensitive only to red light at long distances",
+        "Red light travels noticeably faster than all other colours in air"
+      ],
+      "answer": 1,
+      "explanation": "Because scattering is inversely proportional to $\\lambda^4$, red light—having the longest visible wavelength—scatters the least through mist, smoke, or fog, remaining visible over the greatest distance."
+    },
+    {
+      "text": "Advanced sunrise and delayed sunset occur because of:",
+      "choices": [
+        "Dispersion of light through atmospheric ice crystals",
+        "Atmospheric refraction causing the Sun to appear about 2 minutes before actual horizon crossing",
+        "Tyndall scattering by upper tropospheric dust",
+        "Total internal reflection between cold and warm air boundaries"
+      ],
+      "answer": 1,
+      "explanation": "Light from the Sun bends downward due to increasing atmospheric density toward the ground, shifting the apparent position of the Sun upward by about $0.5^\\circ$ and lengthening apparent daylight by roughly 4 minutes total."
+    },
+    {
+      "text": "When white light passes through two identical inverted glass prisms placed in contact (Newton's recombination experiment):",
+      "choices": [
+        "Two separate spectra are formed in opposite directions",
+        "The second prism doubles the angular dispersion",
+        "The second prism recombines the dispersed colours back into a beam of white light",
+        "Light is totally internally reflected inside the second prism"
+      ],
+      "answer": 2,
+      "explanation": "Newton demonstrated that the second inverted prism reverses the angular dispersion introduced by the first prism, recombining all seven colours back into a emergent white light beam."
+    },
+    {
+      "text": "A person requires a lens of power -4.5 D for distant vision and +1.5 D for near vision. What are the respective focal lengths of the lenses?",
+      "choices": [
+        "-0.222 m and +0.667 m",
+        "-4.5 m and +1.5 m",
+        "-0.45 m and +0.15 m",
+        "-2.22 m and +6.67 m"
+      ],
+      "answer": 0,
+      "explanation": "Focal length $f = 1/P$. For distant vision: $f_1 = 1 / (-4.5) \\approx -0.222\\text{ m}$. For near vision: $f_2 = 1 / (+1.5) \\approx +0.667\\text{ m}$."
+    },
+    {
+      "text": "The transparent front spherical membrane of the eye through which most of the refraction of light occurs is the:",
+      "choices": [
+        "Crystalline lens",
+        "Cornea",
+        "Vitreous humour",
+        "Choroid"
+      ],
+      "answer": 1,
+      "explanation": "Most of the refraction of light rays entering the eye occurs at the outer curved surface of the cornea; the crystalline lens provides only the fine adjustments required for different distances."
+    },
+    {
+      "text": "The medical condition 'cataract' occurs when:",
+      "choices": [
+        "The cornea develops irregular astigmatic curvature",
+        "The eyeball elongates along its visual axis",
+        "The crystalline lens becomes milky and cloudy, leading to partial or complete vision loss",
+        "The optic nerve stops transmitting electrochemical impulses"
+      ],
+      "answer": 2,
+      "explanation": "In older adults, the crystalline lens can become cloudy and opaque due to protein clustering, a condition called cataract, which is surgically corrected by replacing it with an artificial intraocular lens."
+    },
+    {
+      "text": "If the Earth had no atmosphere, the daytime sky would appear:",
+      "choices": [
+        "Bright white",
+        "Deep red",
+        "Dark / Black",
+        "Pale yellow"
+      ],
+      "answer": 2,
+      "explanation": "Without air molecules or particles to scatter sunlight toward the observer's eyes, no scattered light would enter the eye from directions other than the Sun, making the sky appear completely dark (as observed in space or on the Moon)."
+    },
+    {
+      "text": "What type of image is formed on the human retina by the eye lens?",
+      "choices": [
+        "Virtual and erect",
+        "Real and inverted",
+        "Virtual and inverted",
+        "Real and erect"
+      ],
+      "answer": 1,
+      "explanation": "The convex crystalline lens forms a real, inverted, and diminished image on the retina, which the brain's visual cortex interprets as erect."
+    },
+    {
+      "text": "In a bifocal lens prescribed for correcting presbyopia, the upper and lower portions consist respectively of:",
+      "choices": [
+        "Upper convex, lower concave",
+        "Upper concave, lower convex",
+        "Both portions convex with different curvatures",
+        "Both portions concave with different curvatures"
+      ],
+      "answer": 1,
+      "explanation": "The upper portion consists of a concave lens to facilitate distant vision, while the lower portion consists of a convex lens to facilitate reading and near vision."
+    },
+    {
+      "text": "The angle between the two lateral refracting faces of a triangular glass prism is known as the:",
+      "choices": [
+        "Angle of deviation",
+        "Angle of emergence",
+        "Angle of the prism",
+        "Critical angle"
+      ],
+      "answer": 2,
+      "explanation": "The angle between the two inclined plane refracting surfaces of a prism is formally defined as the angle of the prism ($A$)."
+    },
+    {
+      "text": "Tyndall effect is NOT visibly observed in which of the following mixtures?",
+      "choices": [
+        "Colloidal milk solution",
+        "Smoke-filled room illuminated by a light beam",
+        "True aqueous solution of sodium chloride",
+        "Canopy of a dense rainforest with mist droplets"
+      ],
+      "answer": 2,
+      "explanation": "True solutions (like aqueous NaCl) have solute particles smaller than 1 nm, which are too small to scatter visible light; hence they do not show the Tyndall effect."
+    },
+    {
+      "text": "A student looking through a glass prism notices that red light bends the least, while violet bends the most. What fundamental optical property accounts for this?",
+      "choices": [
+        "The speed of all colours is identical in glass, but red reflects more",
+        "The refractive index of glass is higher for violet light than for red light",
+        "Red light undergoes total internal reflection at lower angles",
+        "Violet light has greater amplitude and transfers more momentum"
+      ],
+      "answer": 1,
+      "explanation": "In an optical medium, refractive index $n = c/v$. Shorter wavelengths (violet) travel slower in glass than longer wavelengths (red), giving glass a higher refractive index for violet ($n_v > n_r$) and causing greater deviation ($D \\approx (n-1)A$)."
+    },
+    {
+      "text": "An optometrist prescribes a corrective lens of power P = -2.5 D. The patient's defect, far point, and lens type are:",
+      "choices": [
+        "Hypermetropia; Far point = 40 cm; Convex lens",
+        "Myopia; Far point = 40 cm; Concave lens",
+        "Myopia; Far point = 25 cm; Concave lens",
+        "Presbyopia; Far point = 2.5 m; Bifocal lens"
+      ],
+      "answer": 1,
+      "explanation": "Negative power denotes a concave lens, which corrects myopia. Focal length $f = 1 / (-2.5) = -0.4\\text{ m} = -40\\text{ cm}$. For a myopic eye corrected for distant vision, the focal length equals the far point distance, so the far point is 40 cm."
+    },
+    {
+      "text": "Assertion (A): Stars twinkle at night, but planets shining in the same sky do not twinkle.\nReason (R): Stars are point-sized sources located light-years away, while planets are closer and act as extended disc sources.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "Point sources undergo significant path-shift and intensity fluctuations from atmospheric turbulence. Extended sources consist of many adjacent points whose fluctuating intensities balance out, eliminating observable twinkling."
+    },
+    {
+      "text": "During an experiment, a student directs a narrow beam of sunlight through a pinhole onto an equilateral glass prism. On placing an inverted identical prism behind it in proper alignment, white light emerges on a screen. Which conclusion is valid?",
+      "choices": [
+        "Prisms generate new colours through chemical interaction with light",
+        "White light is composed of seven constituent colours, and prisms merely separate and recombine them",
+        "The second prism absorbs non-white components",
+        "Only equilateral prisms can disperse light"
+      ],
+      "answer": 1,
+      "explanation": "Newton's classic recombination experiment proved that white light naturally consists of a spectrum of colours; the prism acts as a dispersive medium without adding colour on its own."
+    },
+    {
+      "text": "Why is the apparent duration of a day on Earth approximately 4 minutes longer than the actual physical rotation period?",
+      "choices": [
+        "The Earth rotates slower near the equator than at the poles",
+        "Atmospheric refraction raises the apparent position of the Sun above the horizon ~2 min before actual sunrise and ~2 min after actual sunset",
+        "Earth's orbital velocity increases during perihelion",
+        "The ozone layer delays the transmission of high-energy solar rays"
+      ],
+      "answer": 1,
+      "explanation": "Due to progressive atmospheric refraction, the Sun is visible roughly 2 minutes before it physically crosses the eastern horizon and remains visible for about 2 minutes after passing below the western horizon, adding ~4 minutes of daylight."
+    },
+    {
+      "text": "A patient cannot clearly focus on reading material held closer than 75 cm. What is the required power of a corrective spectacle lens for reading at the standard distance of 25 cm?",
+      "choices": [
+        "+1.33 D",
+        "+2.67 D",
+        "-2.67 D",
+        "+3.50 D"
+      ],
+      "answer": 1,
+      "explanation": "To see an object at $u = -25\\text{ cm}$, the virtual image must be formed at the patient's near point $v = -75\\text{ cm}$. Using $1/f = 1/v - 1/u = 1/(-75) - 1/(-25) = -1/75 + 3/75 = +2/75\\text{ cm}^{-1}$. Thus $f = +37.5\\text{ cm} = +0.375\\text{ m}$, giving $P = 1/0.375 = +2.67\\text{ D}$."
+    },
+    {
+      "text": "A diver submerged in a swimming pool opens their eyes underwater without goggles. Objects appear blurred because:",
+      "choices": [
+        "The ciliary muscles become paralyzed by water pressure",
+        "The refractive index of water (1.33) is very close to that of the cornea (1.376), drastically reducing the cornea's refractive power",
+        "Water absorbs all yellow and orange wavelengths instantly",
+        "The crystalline lens flattens completely into a concave structure"
+      ],
+      "answer": 1,
+      "explanation": "Most of the eye's converging power comes from refraction at the air-cornea interface ($n_{\\text{air}}=1.0$ vs $n_{\\text{cornea}}=1.376$). Underwater, this refractive index difference drops significantly, shifting the focal point far behind the retina and blurring vision."
+    },
+    {
+      "text": "Assertion (A): The sky appears dark to passengers flying at very high altitudes.\nReason (R): Scattering of light is prominent only in the denser lower layers of the atmosphere where particles are abundant.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "At high altitudes, air density and particulate matter are sparse, resulting in little to no Rayleigh scattering. Without scattered light directed toward the passenger's eyes, the sky looks dark."
+    },
+    {
+      "text": "Which ray trace represents the correct path of a light ray passing through a triangular glass prism?",
+      "choices": [
+        "Bends toward the base upon entering, and away from the base upon emerging",
+        "Bends toward the normal upon entering, and away from the normal (toward the base) upon emerging",
+        "Passes undeviated through both refracting surfaces",
+        "Bends away from the normal at both air-glass interfaces"
+      ],
+      "answer": 1,
+      "explanation": "Entering from optically rarer air to denser glass, the ray bends toward the normal (downward toward the thicker base). Exiting from glass to air, it bends away from the normal, deflecting further toward the base."
+    },
+    {
+      "text": "When smoke from burning incense fills a room, a narrow beam of sunlight becomes distinctly visible as a bright path. This observation demonstrates:",
+      "choices": [
+        "Dispersion into secondary spectra",
+        "Tyndall effect caused by light scattering off suspended smoke particles",
+        "Atmospheric refraction within localized thermal pockets",
+        "Interference patterns formed by fine particulate slits"
+      ],
+      "answer": 1,
+      "explanation": "The Tyndall effect is the scattering of light by colloidal or fine suspended particles in a medium, illuminating the path of the beam."
+    },
+    {
+      "text": "Assertion (A): Hypermetropia is corrected using a convex lens of appropriate power.\nReason (R): A convex lens converges diverging light rays from a nearby object so they appear to originate from the eye's shifted near point.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "In hypermetropia, light from 25 cm converges behind the retina. A convex spectacle lens provides additional convergence, forming a virtual image at the eye's defective near point so the retina receives a sharp image."
+    },
+    {
+      "text": "In the human eye, when viewing distant objects (at infinity), the ciliary muscles and eye lens are in which state?",
+      "choices": [
+        "Ciliary muscles contracted, lens becomes thick and round",
+        "Ciliary muscles relaxed, lens becomes thin and its focal length increases",
+        "Ciliary muscles contracted, focal length decreases",
+        "Ciliary muscles relaxed, lens becomes thick and its focal length decreases"
+      ],
+      "answer": 1,
+      "explanation": "For distant vision, the ciliary muscles relax, increasing tension on the suspensory ligaments. This pulls the crystalline lens thinner, increasing its focal length so distant parallel rays focus onto the retina."
+    },
+    {
+      "text": "A student projects the spectrum of white light using an equilateral prism. If the glass prism is completely replaced with an identical hollow glass prism filled with pure water ($n = 1.33$):",
+      "choices": [
+        "No dispersion occurs because water is transparent",
+        "Dispersion still occurs, but the angular spread of colours is smaller than in the glass prism",
+        "The order of colours reverses completely",
+        "Total internal reflection prevents any light from emerging"
+      ],
+      "answer": 1,
+      "explanation": "Water is a dispersive medium with a lower refractive index and lower optical dispersion than crown/flint glass. Light is still dispersed into constituent wavelengths, but with a narrower angular spread."
+    },
+    {
+      "text": "In a primary rainbow, an observer stands with their back to the Sun. What are the angles subtended at the observer's eye by the red and violet rays relative to the line of sight?",
+      "choices": [
+        "Red at approximately $42^\\circ$, Violet at approximately $40^\\circ$",
+        "Violet at approximately $42^\\circ$, Red at approximately $40^\\circ$",
+        "Both colours emerge at exactly $45^\\circ$",
+        "Red at $30^\\circ$, Violet at $60^\\circ$"
+      ],
+      "answer": 0,
+      "explanation": "In a primary rainbow, red light emerges from the water droplets at an angle of roughly $42^\\circ$ relative to the incoming sunlight rays, while violet emerges at roughly $40^\\circ$, placing red on the outer arc."
+    },
+    {
+      "text": "A person needs a corrective lens of focal length $f = -50\\text{ cm}$. What is the nature of the lens, its power, and the visual defect it corrects?",
+      "choices": [
+        "Convex, +2.0 D, Hypermetropia",
+        "Concave, -2.0 D, Myopia",
+        "Concave, -0.5 D, Myopia",
+        "Convex, +0.5 D, Presbyopia"
+      ],
+      "answer": 1,
+      "explanation": "Negative focal length indicates a concave (diverging) lens. Power $P = 1/f = 1/(-0.50\\text{ m}) = -2.0\\text{ D}$, which corrects myopia."
+    }
+  ]
+},
+
+{
+  "id": "electricity_class10",
+  "title": "Electricity - CBSE Class 10",
+  "minutes": 45,
+  "questions": [
+    {
+      "text": "The SI unit of electric potential difference is:",
+      "choices": [
+        "Ampere",
+        "Volt",
+        "Ohm",
+        "Joule"
+      ],
+      "answer": 1,
+      "explanation": "Electric potential difference ($V = W/Q$) is measured in Volts (V), where 1 Volt = 1 Joule per Coulomb."
+    },
+    {
+      "text": "An ammeter is always connected in ________ and a voltmeter in ________ in an electric circuit.",
+      "choices": [
+        "Series, Parallel",
+        "Parallel, Series",
+        "Series, Series",
+        "Parallel, Parallel"
+      ],
+      "answer": 0,
+      "explanation": "An ammeter has very low resistance and is placed in series to measure total current; a voltmeter has very high resistance and is connected in parallel across components to measure potential difference without drawing significant current."
+    },
+    {
+      "text": "According to Ohm's Law, if the temperature remains constant, the electric current flowing through a conductor is:",
+      "choices": [
+        "Inversely proportional to the potential difference across it",
+        "Directly proportional to the potential difference across it",
+        "Independent of the potential difference",
+        "Directly proportional to the square of the potential difference"
+      ],
+      "answer": 1,
+      "explanation": "Ohm's Law states that at constant temperature and physical conditions, current $I$ is directly proportional to the potential difference $V$ across the conductor ($V = IR$)."
+    },
+    {
+      "text": "The electrical resistance of a uniform metallic conductor depends on its length $L$ and area of cross-section $A$ as:",
+      "choices": [
+        "$R \\propto L$ and $R \\propto A$",
+        "$R \\propto 1/L$ and $R \\propto 1/A$",
+        "$R \\propto L$ and $R \\propto 1/A$",
+        "$R \\propto 1/L$ and $R \\propto A$"
+      ],
+      "answer": 2,
+      "explanation": "Resistance is directly proportional to conductor length ($R \\propto L$) and inversely proportional to cross-sectional area ($R \\propto 1/A$), given by $R = \\rho L / A$."
+    },
+    {
+      "text": "The SI unit of electrical resistivity ($\\rho$) is:",
+      "choices": [
+        "$\\Omega$",
+        "$\\Omega\\cdot\\text{m}$",
+        "$\\Omega/\\text{m}$",
+        "$\\text{W}/\\text{m}$"
+      ],
+      "answer": 1,
+      "explanation": "From $R = \\rho L / A$, resistivity $\\rho = R A / L = (\\Omega \\times \\text{m}^2) / \\text{m} = \\Omega\\cdot\\text{m}$."
+    },
+    {
+      "text": "When three resistors of resistances $R_1$, $R_2$, and $R_3$ are connected in series, the equivalent resistance $R_s$ is:",
+      "choices": [
+        "$R_1 + R_2 + R_3$",
+        "$1/R_1 + 1/R_2 + 1/R_3$",
+        "$(R_1 R_2 R_3) / (R_1 + R_2 + R_3)$",
+        "$\\sqrt{R_1^2 + R_2^2 + R_3^2}$"
+      ],
+      "answer": 0,
+      "explanation": "In a series circuit, total resistance is simply the sum of individual resistances: $R_s = R_1 + R_2 + R_3$."
+    },
+    {
+      "text": "The commercial unit of electrical energy is kilowatt-hour (kWh). 1 kWh is equal to:",
+      "choices": [
+        "$3.6 \\times 10^5\\text{ J}$",
+        "$3.6 \\times 10^6\\text{ J}$",
+        "$36 \\times 10^4\\text{ J}$",
+        "$3.6 \\times 10^3\\text{ J}$"
+      ],
+      "answer": 1,
+      "explanation": "$1\\text{ kWh} = 1000\\text{ W} \\times 3600\\text{ s} = 3.6 \\times 10^6\\text{ Joules}$."
+    },
+    {
+      "text": "Which of the following does NOT represent electrical power in an electric circuit?",
+      "choices": [
+        "$I^2 R$",
+        "$I R^2$",
+        "$V I$",
+        "$V^2 / R$"
+      ],
+      "answer": 1,
+      "explanation": "Electric power formulas derived from $P = VI$ are $P = I^2 R$ and $P = V^2 / R$. The term $I R^2$ does not represent electrical power."
+    },
+    {
+      "text": "The heat produced in a resistor of resistance $R$ carrying current $I$ for time $t$ is given by Joule's law as:",
+      "choices": [
+        "$H = I R t$",
+        "$H = I^2 R t$",
+        "$H = I R^2 t$",
+        "$H = I^2 R / t$"
+      ],
+      "answer": 1,
+      "explanation": "Joule's Law of Heating states that heat generated in a conductor is proportional to the square of current, resistance, and time ($H = I^2 R t$)."
+    },
+    {
+      "text": "Why are alloys like Nichrome used as heating elements in electric toasters and irons rather than pure metals?",
+      "choices": [
+        "Nichrome has lower resistivity and melts easily",
+        "Nichrome has high resistivity and does not oxidize (burn) readily at high temperatures",
+        "Nichrome conducts electricity better than copper and silver",
+        "Nichrome contracts strongly when heated"
+      ],
+      "answer": 1,
+      "explanation": "Alloys have higher resistivity than constituent pure metals and possess high melting points without oxidizing at red-hot operational temperatures."
+    },
+    {
+      "text": "A cylindrical wire of radius $r$ and length $L$ has resistance $R$. If it is stretched uniformly until its length becomes $2L$, its new resistance will be:",
+      "choices": [
+        "$R/2$",
+        "$2R$",
+        "$4R$",
+        "$R/4$"
+      ],
+      "answer": 2,
+      "explanation": "Volume remains constant ($V = A \\cdot L$). When length doubles ($L' = 2L$), area halves ($A' = A/2$). The new resistance $R' = \\rho L' / A' = \\rho (2L) / (A/2) = 4 (\\rho L / A) = 4R$."
+    },
+    {
+      "text": "How many electrons constitute an electric current of 1 Ampere flowing for 1 second? (Charge on electron $e = 1.6 \\times 10^{-19}\\text{ C}$)",
+      "choices": [
+        "$6.25 \\times 10^{18}$",
+        "$1.6 \\times 10^{-19}$",
+        "$6.25 \\times 10^{19}$",
+        "$1.6 \\times 10^{18}$"
+      ],
+      "answer": 0,
+      "explanation": "$Q = I \\cdot t = 1\\text{ A} \\times 1\\text{ s} = 1\\text{ C}$. Number of electrons $n = Q / e = 1 / (1.6 \\times 10^{-19}) = 6.25 \\times 10^{18}$ electrons."
+    },
+    {
+      "text": "Two electric bulbs rated $220\\text{ V}, 100\\text{ W}$ and $220\\text{ V}, 60\\text{ W}$ are connected in parallel to an electric mains supply of $220\\text{ V}$. What is the total current drawn from the line?",
+      "choices": [
+        "0.45 A",
+        "0.73 A",
+        "1.10 A",
+        "1.60 A"
+      ],
+      "answer": 1,
+      "explanation": "Current drawn by first bulb $I_1 = P_1/V = 100/220\\text{ A} \\approx 0.454\\text{ A}$. Current drawn by second bulb $I_2 = P_2/V = 60/220\\text{ A} \\approx 0.273\\text{ A}$. Total current $I = I_1 + I_2 = 160/220 \\approx 0.727\\text{ A} \\approx 0.73\\text{ A}$."
+    },
+    {
+      "text": "A wire of resistance $20\\,\\Omega$ is cut into four equal pieces. These pieces are then connected in parallel. The equivalent resistance of the parallel combination is:",
+      "choices": [
+        "$5\\,\\Omega$",
+        "$1.25\\,\\Omega$",
+        "$0.8\\,\\Omega$",
+        "$20\\,\\Omega$"
+      ],
+      "answer": 1,
+      "explanation": "Each of the 4 equal pieces has resistance $R_i = 20 / 4 = 5\\,\\Omega$. Connected in parallel: $1/R_p = 1/5 + 1/5 + 1/5 + 1/5 = 4/5 \\implies R_p = 5/4 = 1.25\\,\\Omega$."
+    },
+    {
+      "text": "Two metallic wires A and B of the same material have equal lengths, but wire A is thicker than wire B. Which of the following is correct?",
+      "choices": [
+        "Wire A has greater resistance than wire B",
+        "Wire B has greater resistance than wire A",
+        "Both wires have different electrical resistivities",
+        "Current flows easier through wire B than wire A"
+      ],
+      "answer": 1,
+      "explanation": "Resistivity depends only on the material (so $\\rho_A = \\rho_B$). Since $R = \\rho L/A$, thicker wire A has a larger cross-sectional area, giving it lower resistance; hence thinner wire B has greater resistance."
+    },
+    {
+      "text": "If the potential difference across a constant ohmic resistor is halved, the electric power dissipated in the resistor will:",
+      "choices": [
+        "Be halved",
+        "Become one-fourth",
+        "Double",
+        "Remain the same"
+      ],
+      "answer": 1,
+      "explanation": "Power is related to potential difference by $P = V^2 / R$. If $V$ becomes $V/2$, then $P' = (V/2)^2 / R = (V^2 / R) / 4 = P/4$."
+    },
+    {
+      "text": "Three identical resistors connected in series across a battery consume $10\\text{ W}$ of power. If the same three resistors are connected in parallel across the same battery, the power consumed will be:",
+      "choices": [
+        "$30\\text{ W}$",
+        "$60\\text{ W}$",
+        "$90\\text{ W}$",
+        "$10\\text{ W}$"
+      ],
+      "answer": 2,
+      "explanation": "Series resistance $R_s = 3R$, so $P_s = V^2 / (3R) = 10\\text{ W} \\implies V^2/R = 30\\text{ W}$. In parallel, $R_p = R/3$, so power consumed $P_p = V^2 / (R/3) = 3 (V^2/R) = 3 \\times 30\\text{ W} = 90\\text{ W}$."
+    },
+    {
+      "text": "What happens to the current in an electric circuit if the resistance is doubled and potential difference is kept constant?",
+      "choices": [
+        "Current doubles",
+        "Current reduces to half",
+        "Current quadruples",
+        "Current remains unchanged"
+      ],
+      "answer": 1,
+      "explanation": "From Ohm's law, $I = V/R$. When $V$ is constant and resistance doubles to $2R$, the new current becomes $I' = V / (2R) = I/2$."
+    },
+    {
+      "text": "An electric lamp of $100\\,\\Omega$, a toaster of $50\\,\\Omega$, and a water filter of $500\\,\\Omega$ are connected in parallel to a $220\\text{ V}$ source. What is the equivalent resistance of the circuit?",
+      "choices": [
+        "$31.25\\,\\Omega$",
+        "$650\\,\\Omega$",
+        "$15.5\\,\\Omega$",
+        "$100\\,\\Omega$"
+      ],
+      "answer": 0,
+      "explanation": "$1/R_p = 1/100 + 1/50 + 1/500 = (5 + 10 + 1) / 500 = 16 / 500\\,\\Omega^{-1}$. Therefore, $R_p = 500 / 16 = 31.25\\,\\Omega$."
+    },
+    {
+      "text": "In a V-I graph for two ohmic metallic conductors A and B at constant temperature, the straight line for A makes an angle of $30^\\circ$ with the V-axis, while line B makes an angle of $60^\\circ$ with the V-axis (with I along the vertical axis). The ratio of resistance $R_A : R_B$ is:",
+      "choices": [
+        "1 : 3",
+        "3 : 1",
+        "1 : $\\sqrt{3}$",
+        "$\\sqrt{3}$ : 1"
+      ],
+      "answer": 1,
+      "explanation": "Slope of line against V-axis (where vertical axis is $I$ and horizontal axis is $V$) is $I/V = 1/R$. For A, angle with V-axis is $30^\\circ$, so slope $= \\tan(30^\\circ) = 1/\\sqrt{3} \\implies R_A = \\sqrt{3}$. For B, angle with V-axis is $60^\\circ$, slope $= \\tan(60^\\circ) = \\sqrt{3} \\implies R_B = 1/\\sqrt{3}$. Hence $R_A / R_B = \\sqrt{3} / (1/\\sqrt{3}) = 3/1$."
+    },
+    {
+      "text": "An electric heater rated $1500\\text{ W}$ operates for $2\\text{ hours}$ daily. If the cost of electrical energy is ₹6.00 per unit (kWh), what is the cost of operating the heater for the month of April (30 days)?",
+      "choices": [
+        "₹360",
+        "₹540",
+        "₹720",
+        "₹1080"
+      ],
+      "answer": 1,
+      "explanation": "Energy per day $= 1.5\\text{ kW} \\times 2\\text{ h} = 3\\text{ kWh}$. Energy for 30 days $= 3 \\times 30 = 90\\text{ kWh}$ (units). Total cost $= 90 \\times ₹6 = ₹540$."
+    },
+    {
+      "text": "A piece of wire having resistance $R$ is cut into $n$ equal parts, and these parts are connected in parallel. If the equivalent resistance of this combination is $R'$, the ratio $R / R'$ is:",
+      "choices": [
+        "$1/n^2$",
+        "$n$",
+        "$n^2$",
+        "$1/n$"
+      ],
+      "answer": 2,
+      "explanation": "Resistance of each part is $R_1 = R/n$. When connected in parallel, $1/R' = n \\times (1/R_1) = n \\times (n/R) = n^2/R$. Thus $R / R' = n^2$."
+    },
+    {
+      "text": "Which of the following circuits will allow maximum current to flow when connected to the same battery of voltage $V$?",
+      "choices": [
+        "Two $10\\,\\Omega$ resistors in series",
+        "Two $10\\,\\Omega$ resistors in parallel",
+        "A single $10\\,\\Omega$ resistor",
+        "One $10\\,\\Omega$ and one $20\\,\\Omega$ resistor in series"
+      ],
+      "answer": 1,
+      "explanation": "Two $10\\,\\Omega$ resistors in parallel give equivalent resistance $R = (10 \\times 10) / (10 + 10) = 5\\,\\Omega$, which is the minimum resistance among all options; hence, by $I = V/R$, it draws the maximum current."
+    },
+    {
+      "text": "A steady current passes through a non-uniform metallic conductor having a variable cross-section. Along the wire, which quantity remains strictly constant?",
+      "choices": [
+        "Electric field",
+        "Drift speed of electrons",
+        "Electric current",
+        "Current density"
+      ],
+      "answer": 2,
+      "explanation": "By conservation of charge, the rate of flow of charge (electric current $I$) passing through any cross-section of a series conductor per unit time must remain constant."
+    },
+    {
+      "text": "A voltmeter of resistance $R_V$ is connected across a resistor $R$ in a circuit. To ensure minimal experimental error in measuring the true potential difference across $R$:",
+      "choices": [
+        "$R_V$ should be as small as possible",
+        "$R_V$ should be approximately equal to $R$",
+        "$R_V$ should be very much larger than $R$ ($R_V \\gg R$)",
+        "$R_V$ must be equal to zero"
+      ],
+      "answer": 2,
+      "explanation": "A voltmeter connected in parallel must draw negligible current from the main circuit so it does not alter the overall branch current or potential drop; hence its internal resistance $R_V$ must be extremely large ($R_V \\gg R$)."
+    },
+    {
+      "text": "Two bulbs marked $40\\text{ W}, 220\\text{ V}$ and $100\\text{ W}, 220\\text{ V}$ are connected in series across a $220\\text{ V}$ supply line. Which bulb will glow brighter and why?",
+      "choices": [
+        "The 100 W bulb, because it has higher power rating",
+        "The 40 W bulb, because it has higher resistance and dissipates more heat in series",
+        "Both bulbs will glow with equal brightness because current is the same",
+        "Neither bulb will glow because voltage splits equally"
+      ],
+      "answer": 1,
+      "explanation": "From $R = V^2 / P$, $R_{40} = 220^2/40 = 1210\\,\\Omega$ while $R_{100} = 220^2/100 = 484\\,\\Omega$. In series, both carry the same current $I$, so heat dissipated is $P_{\\text{actual}} = I^2 R$. Since $R_{40} > R_{100}$, the 40 W bulb dissipates more power and glows brighter."
+    },
+    {
+      "text": "Assertion (A): A bird sitting on a single bare high-voltage wire experiences no electric shock, but if it touches an adjacent earth conductor while perched, it is instantly electrocuted.\nReason (R): Electric current flows through a body only when there exists a potential difference across two points of contact.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "A bird on a single wire has virtually zero potential difference between its feet ($\\Delta V \\approx 0$), so no current flows through it. Touching an earthed conductor creates a large potential difference across its body, completing a path to ground and causing fatal current flow."
+    },
+    {
+      "text": "An electric kettle has two heating coils. When coil 1 is switched on, water boils in 10 minutes. When coil 2 is switched on, water boils in 15 minutes. If both coils are connected in parallel across the same source, the water will boil in:",
+      "choices": [
+        "25 minutes",
+        "12.5 minutes",
+        "6 minutes",
+        "5 minutes"
+      ],
+      "answer": 2,
+      "explanation": "Heat required $H$ is constant. Power $P = V^2/R = H/t \\implies 1/t \\propto P$. In parallel, total power is $P_p = P_1 + P_2 \\implies 1/t_p = 1/t_1 + 1/t_2 = 1/10 + 1/15 = (3 + 2)/30 = 5/30 = 1/6$. Thus $t_p = 6\\text{ minutes}$."
+    },
+    {
+      "text": "A student sets up an experiment to verify Ohm's Law and connects an ammeter in parallel and a voltmeter in series with a resistor. What will most likely happen?",
+      "choices": [
+        "Both meters will read accurate values",
+        "The voltmeter will read nearly zero and ammeter will burn out",
+        "Current in the circuit will drop to almost zero because of high voltmeter resistance, and the ammeter will read zero",
+        "The resistor will melt due to overheating"
+      ],
+      "answer": 2,
+      "explanation": "A voltmeter has huge resistance. Placing it in series blocks almost all circuit current ($I \\approx 0$). Consequently, the ammeter in parallel with the resistor will read near zero, and no components will be damaged."
+    },
+    {
+      "text": "A copper wire is drawn through a die such that its cross-sectional area decreases by 20% while its volume remains constant. What is the approximate percentage increase in its resistance?",
+      "choices": [
+        "20%",
+        "25%",
+        "56%",
+        "44%"
+      ],
+      "answer": 2,
+      "explanation": "Let initial area be $A$ and length $L$. New area $A' = 0.8A$. Constant volume means $A'L' = AL \\implies L' = L / 0.8 = 1.25L$. New resistance $R' = \\rho L' / A' = \\rho (1.25L) / (0.8A) = 1.5625 (\\rho L / A) = 1.5625 R$. The percentage increase is $(1.5625 - 1) \\times 100\\% \\approx 56.25\\%$."
+    },
+    {
+      "text": "In a household circuit, four appliances rated 100 W each are operated for 5 hours daily, and an electric refrigerator rated 400 W is operated for 10 hours daily. What is the total energy consumed in the month of June (30 days)?",
+      "choices": [
+        "120 kWh",
+        "180 kWh",
+        "240 kWh",
+        "300 kWh"
+      ],
+      "answer": 1,
+      "explanation": "Appliances daily energy $= 4 \\times 0.1\\text{ kW} \\times 5\\text{ h} = 2.0\\text{ kWh}$. Refrigerator daily energy $= 0.4\\text{ kW} \\times 10\\text{ h} = 4.0\\text{ kWh}$. Daily total $= 2.0 + 4.0 = 6.0\\text{ kWh}$. Total for June (30 days) $= 6.0 \\times 30 = 180\\text{ kWh}$."
+    },
+    {
+      "text": "Assertion (A): Connecting electrical appliances in parallel is preferred over series connection in domestic house wiring.\nReason (R): In parallel connection, each appliance operates at full mains voltage and can be controlled independently by its own switch.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 0,
+      "explanation": "Parallel wiring ensures that every appliance receives the full rated 220 V voltage, has its own switch, and continues functioning normally even if one appliance fails or is switched off."
+    },
+    {
+      "text": "A wire of resistance $R$ is bent into a closed circular loop. What is the equivalent resistance between two diametrically opposite points of this ring?",
+      "choices": [
+        "$R$",
+        "$R/2$",
+        "$R/4$",
+        "$2R$"
+      ],
+      "answer": 2,
+      "explanation": "Diametrically opposite points divide the circular wire into two semi-circular halves, each having resistance $R/2$. These two halves are connected in parallel: $R_{\\text{eq}} = (R/2) / 2 = R/4$."
+    },
+    {
+      "text": "An electric motor draws a current of 5 A from a 220 V line. If the energy output efficiency of the motor is 80%, what is the useful mechanical power output delivered?",
+      "choices": [
+        "1100 W",
+        "880 W",
+        "220 W",
+        "1375 W"
+      ],
+      "answer": 1,
+      "explanation": "Electrical power input $P_{\\text{in}} = V \\times I = 220\\text{ V} \\times 5\\text{ A} = 1100\\text{ W}$. Useful mechanical power output $= 80\\% \\text{ of } 1100 = 0.80 \\times 1100 = 880\\text{ W}$."
+    },
+    {
+      "text": "Three identical resistors each of value $6\\,\\Omega$ can be arranged in various combinations. Which of the following equivalent resistance values CANNOT be achieved using all three resistors?",
+      "choices": [
+        "$18\\,\\Omega$",
+        "$2\\,\\Omega$",
+        "$9\\,\\Omega$",
+        "$12\\,\\Omega$"
+      ],
+      "answer": 3,
+      "explanation": "The 4 possible combinations are: All 3 in series $= 18\\,\\Omega$; all 3 in parallel $= 2\\,\\Omega$; two in parallel with one in series $= (6/2) + 6 = 9\\,\\Omega$; two in series with one in parallel $= (12 \\times 6) / (12 + 6) = 4\\,\\Omega$. An equivalent resistance of $12\\,\\Omega$ is impossible."
+    },
+    {
+      "text": "A cell of EMF $E$ and internal resistance $r$ is connected across an external variable resistor $R$. The maximum power is transferred to $R$ when:",
+      "choices": [
+        "$R = 0$",
+        "$R \\rightarrow \\infty$",
+        "$R = r$",
+        "$R = r/2$"
+      ],
+      "answer": 2,
+      "explanation": "According to the Maximum Power Transfer Theorem, power dissipated in the load resistor $R$ ($P = I^2 R = [E/(R+r)]^2 R$) is maximized when the load resistance equals the internal source resistance ($R = r$)."
+    },
+    {
+      "text": "Two resistors of resistances $R_1$ and $R_2$ ($R_1 > R_2$) are connected in parallel across a constant DC voltage source. Which resistor generates more heat per second?",
+      "choices": [
+        "Resistor $R_1$",
+        "Resistor $R_2$",
+        "Both generate identical heat because they share the same voltage",
+        "Depends on the ambient room temperature"
+      ],
+      "answer": 1,
+      "explanation": "In parallel, both resistors have the same potential difference $V$. Heat generated per second is $H/t = P = V^2 / R$. Since $R_2 < R_1$, the smaller resistor $R_2$ dissipates more power and generates more heat per second."
+    },
+    {
+      "text": "A standard house circuit is protected by a 5 A fuse. A homeowner plugs in a 1.2 kW electric toaster and a 1 kW electric iron simultaneously into the same 220 V circuit. What happens?",
+      "choices": [
+        "Both appliances function smoothly with slight dimming",
+        "Total current drawn is 10 A, which melts the 5 A fuse wire immediately",
+        "The circuit voltage doubles to supply sufficient current",
+        "Only the toaster operates because it has lower resistance"
+      ],
+      "answer": 1,
+      "explanation": "Total power $P = 1200\\text{ W} + 1000\\text{ W} = 2200\\text{ W}$. Current drawn $I = P/V = 2200/220 = 10\\text{ A}$. Since 10 A exceeds the 5 A rating of the fuse, excessive Joule heating instantly melts the fuse wire to prevent wiring damage."
+    },
+    {
+      "text": "Assertion (A): The resistivity of a semiconductor or alloy generally increases much more slowly with temperature than that of a pure metal, and alloys do not oxidize readily at high temperatures.\nReason (R): Pure metals have higher electron density and lower base resistance than alloys.",
+      "choices": [
+        "Both A and R are true, and R is the correct explanation of A",
+        "Both A and R are true, but R is NOT the correct explanation of A",
+        "A is true, but R is false",
+        "A is false, but R is true"
+      ],
+      "answer": 1,
+      "explanation": "Both statements are factually correct. However, R describes carrier density, whereas the low temperature coefficient and resistance to oxidation in alloys (A) arise from their disordered lattice structure and protective oxide formation, so R is not the explanatory reason for A."
+    },
+    {
+      "text": "Consider a circuit where an ammeter of resistance $0.5\\,\\Omega$ is used to measure current through a $9.5\\,\\Omega$ resistor connected to a $10\\text{ V}$ battery of negligible internal resistance. The percentage error in measuring the true current is:",
+      "choices": [
+        "2%",
+        "5%",
+        "10%",
+        "0.5%"
+      ],
+      "answer": 1,
+      "explanation": "True current without the ammeter: $I_{\\text{true}} = 10 / 9.5 \\approx 1.0526\\text{ A}$. Measured current with the ammeter in series: $I_{\\text{measured}} = 10 / (9.5 + 0.5) = 1.0\\text{ A}$. Error $= |1.0 - 1.0526| / 1.0526 = 0.0526 / 1.0526 \\approx 5\\%$."
+    }
+  ]
+}
+  ]
+};
+
+const STORAGE_KEY = "akshatClassesResultsV1";
+const homeView = document.getElementById("home-view");
+const testView = document.getElementById("test-view");
+const reviewView = document.getElementById("review-view");
+const startDialog = document.getElementById("start-dialog");
+
+let activeTopic = null;
+let selectedTopic = null;
+let answers = [];
+let currentQuestion = 0;
+let secondsLeft = 0;
+let timerId = null;
+let deadline = 0;
+let submitted = false;
+const MIN_QUESTION_SECONDS = 20;
+const MARKS_PER_CORRECT = 4;
+const WRONG_MARKS = 1; // One quarter of a 4-mark question.
+let questionSeconds = [];
+let questionReady = [];
+
+function readResults() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    return Array.isArray(saved) ? saved : [];
+  } catch {
+    return [];
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[char]);
+}
+
+// Typeset only inserted quiz content; content remains text-based, avoiding HTML injection.
+function typesetMath(root) {
+  if (!root || !window.MathJax) return;
+  const ready = window.MathJax.startup && window.MathJax.startup.promise;
+  Promise.resolve(ready).then(() => {
+    if (window.MathJax.typesetPromise) return window.MathJax.typesetPromise([root]);
+  }).catch(error => console.warn('Math rendering failed; showing the original notation.', error));
+}
+
+function clearMathTypesetting(root) {
+  if (root && window.MathJax && window.MathJax.typesetClear) {
+    window.MathJax.typesetClear([root]);
+  }
+}
+
+function showView(name) {
+  homeView.classList.toggle("hidden", name !== "home");
+  testView.classList.toggle("hidden", name !== "test");
+  reviewView.classList.toggle("hidden", name !== "review");
+  document.body.classList.toggle("is-testing", name === "test");
+}
+
+function renderTopics() {
+  const container = document.getElementById("topics");
+  const validTopics = (quizData.topics || []).filter(topic =>
+    topic && typeof topic.id === "string" &&
+    typeof topic.title === "string" &&
+    Number.isFinite(topic.minutes) && topic.minutes > 0 &&
+    Array.isArray(topic.questions) && topic.questions.length > 0 &&
+    topic.questions.every(question =>
+      question && typeof question.text === "string" &&
+      question.text.trim() &&
+      Array.isArray(question.choices) && question.choices.length >= 2 &&
+      question.choices.every(choice => typeof choice === "string") &&
+      Number.isInteger(question.answer) &&
+      question.answer >= 0 && question.answer < question.choices.length &&
+      typeof question.explanation === "string"
+    )
+  );
+
+  document.getElementById("topic-count").textContent =
+    `${validTopics.length} ${validTopics.length === 1 ? "topic" : "topics"}`;
+
+  if (!validTopics.length) {
+    container.textContent = "No valid quizzes are available.";
+    return;
+  }
+
+  container.replaceChildren();
+
+  for (const topic of validTopics) {
+    const card = document.createElement("article");
+    card.className = "rounded-2xl border border-gray-200 bg-white p-5";
+
+    const title = document.createElement("h3");
+    title.className = "text-xl font-bold";
+    title.textContent = topic.title;
+
+    const info = document.createElement("p");
+    info.className = "mt-2 text-sm text-gray-500";
+    info.textContent = `${topic.questions.length} questions · 20-second minimum per question`;
+
+    const button = document.createElement("button");
+    button.className = "mt-5 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white";
+    button.textContent = "Start";
+    button.addEventListener("click", () => {
+      selectedTopic = topic;
+      document.getElementById("dialog-title").textContent = topic.title;
+      document.getElementById("dialog-info").textContent =
+        `${topic.questions.length} questions · 20-second minimum per question`;
+      startDialog.showModal();
+    });
+
+    card.append(title, info, button);
+    container.appendChild(card);
+  }
+}
+
+function renderResults() {
+  const container = document.getElementById("results");
+  const results = readResults().slice().reverse();
+
+  if (!results.length) {
+    container.textContent = "No submitted tests yet.";
+    container.className = "mt-4 text-gray-500";
+    return;
+  }
+
+  container.className = "mt-4 divide-y divide-gray-100";
+  container.replaceChildren();
+
+  for (const result of results) {
+    const row = document.createElement("div");
+    row.className = "flex flex-wrap items-center justify-between gap-2 py-4";
+
+    const topic = document.createElement("strong");
+    topic.textContent = result.topic || "Quiz";
+
+    const score = document.createElement("span");
+    const totalMarks = Number.isFinite(result.totalMarks) ? result.totalMarks : result.total * MARKS_PER_CORRECT;
+    const resultMarks = Number.isFinite(result.marks) ? result.marks : result.score * MARKS_PER_CORRECT;
+    score.textContent = `${resultMarks} / ${totalMarks} marks`;
+
+    const status = document.createElement("span");
+    const passed = typeof result.passed === "boolean"
+      ? result.passed
+      : (resultMarks / totalMarks) * 100 >= 70;
+    status.className = passed
+      ? "rounded-lg bg-green-900 px-3 py-1 text-sm font-bold text-green-200"
+      : "rounded-lg bg-amber-900 px-3 py-1 text-sm font-bold text-amber-200";
+    status.textContent = passed ? "Passed" : "Needs more efforts";
+
+    const date = document.createElement("time");
+    const parsedDate = new Date(result.date);
+    date.className = "text-sm text-gray-500";
+    date.textContent = Number.isNaN(parsedDate.getTime())
+      ? "Date unavailable"
+      : parsedDate.toLocaleString();
+
+    row.append(topic, score, status, date);
+    container.appendChild(row);
+  }
+}
+
+function formatTime(totalSeconds) {
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+function startTest() {
+  if (!selectedTopic) return;
+
+  activeTopic = selectedTopic;
+  selectedTopic = null;
+  answers = Array(activeTopic.questions.length).fill(null);
+  questionSeconds = Array(activeTopic.questions.length).fill(MIN_QUESTION_SECONDS);
+  questionReady = Array(activeTopic.questions.length).fill(false);
+  currentQuestion = 0;
+  secondsLeft = MIN_QUESTION_SECONDS;
+  submitted = false;
+
+  startDialog.close();
+  showView("test");
+  history.pushState({ screen: "test" }, "", "#test");
+  renderQuestion();
+  startQuestionClock();
+}
+
+function startQuestionClock() {
+  clearInterval(timerId);
+  timerId = null;
+  if (!activeTopic || questionReady[currentQuestion]) {
+    secondsLeft = 0;
+    updateTimer();
+    return;
+  }
+  secondsLeft = questionSeconds[currentQuestion];
+  deadline = Date.now() + secondsLeft * 1000;
+  updateTimer();
+
+  timerId = setInterval(() => {
+    secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    questionSeconds[currentQuestion] = secondsLeft;
+    updateTimer();
+    if (secondsLeft <= 0) finishQuestionMinimum();
+  }, 250);
+}
+
+function pauseQuestionClock() {
+  if (timerId !== null) {
+    secondsLeft = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+    if (activeTopic && !questionReady[currentQuestion]) questionSeconds[currentQuestion] = secondsLeft;
+    clearInterval(timerId);
+    timerId = null;
+  }
+}
+
+function goToQuestion(index) {
+  if (!activeTopic || index < 0 || index >= activeTopic.questions.length) return;
+  pauseQuestionClock();
+  currentQuestion = index;
+  renderQuestion();
+  startQuestionClock();
+}
+
+function finishQuestionMinimum() {
+  if (!activeTopic || submitted || questionReady[currentQuestion]) return;
+  clearInterval(timerId);
+  timerId = null;
+  secondsLeft = 0;
+  questionSeconds[currentQuestion] = 0;
+  questionReady[currentQuestion] = true;
+  updateTimer();
+  renderQuestion();
+}
+
+function updateTimer() {
+  const box = document.getElementById("timer-box");
+  box.classList.remove("hidden");
+  const timer = document.getElementById("timer");
+  timer.textContent = questionReady[currentQuestion] ? "No limit" : formatTime(secondsLeft);
+  document.getElementById("question-clock-label").textContent = questionReady[currentQuestion]
+    ? `Question ${currentQuestion + 1} · answers unlocked`
+    : `Question ${currentQuestion + 1} · minimum viewing time`;
+  box.classList.toggle("timer-warning", !questionReady[currentQuestion] && secondsLeft <= 5);
+}
+
+function renderQuestion() {
+  if (!activeTopic) return;
+
+  clearMathTypesetting(testView);
+
+  const question = activeTopic.questions[currentQuestion];
+  const answered = answers.filter(answer => answer !== null).length;
+
+  document.getElementById("topic-title").textContent = activeTopic.title;
+  document.getElementById("question-count").textContent =
+    `Question ${currentQuestion + 1} of ${activeTopic.questions.length}`;
+  document.getElementById("answered-count").textContent =
+    `${answered} answered`;
+  document.getElementById("progress").style.width =
+    `${(answered / answers.length) * 100}%`;
+  document.getElementById("question-text").textContent = question.text;
+  document.getElementById("question-text").classList.add("math-content");
+  document.getElementById("question-time-hint").textContent = questionReady[currentQuestion]
+    ? "Minimum viewing time complete. You can answer or stay on this question as long as you need."
+    : "Answer choices unlock after 20 seconds on this question. There is no time limit after they unlock; use the question numbers to skip and return.";
+
+  const nav = document.getElementById("question-nav");
+  nav.replaceChildren();
+
+  answers.forEach((answer, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = String(index + 1);
+    button.setAttribute("aria-label",
+      `Question ${index + 1}${answer !== null ? ", answered" : ", unanswered"}`);
+    button.className = "h-10 w-10 rounded-lg border border-gray-200 " +
+      (index === currentQuestion ? "ring-2 ring-blue-500 " : "") +
+      (answer !== null ? "bg-blue-900" : questionReady[index] ? "bg-green-900" : "bg-gray-100");
+    button.title = answer !== null ? "Answered" : questionReady[index] ? "Ready to answer" : "Minimum viewing time remains";
+    button.addEventListener("click", () => {
+      goToQuestion(index);
+    });
+    nav.appendChild(button);
+  });
+
+  const choices = document.getElementById("choices");
+  choices.replaceChildren();
+
+  question.choices.forEach((choice, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "choice math-content w-full rounded-xl border border-gray-200 p-4 text-left";
+    button.setAttribute("aria-pressed", String(answers[currentQuestion] === index));
+    button.classList.toggle("selected", answers[currentQuestion] === index);
+    button.disabled = !questionReady[currentQuestion];
+    button.textContent = `${String.fromCharCode(65 + index)}. ${choice}`;
+    button.addEventListener("click", () => {
+      answers[currentQuestion] = index;
+      renderQuestion();
+    });
+    choices.appendChild(button);
+  });
+  typesetMath(document.getElementById("test-view"));
+
+  document.getElementById("previous").disabled = currentQuestion === 0;
+  document.getElementById("next").classList.toggle(
+    "hidden", currentQuestion === activeTopic.questions.length - 1
+  );
+  document.getElementById("submit").classList.toggle(
+    "hidden", currentQuestion !== activeTopic.questions.length - 1
+  );
+  document.getElementById("submit").disabled = questionReady.some(ready => !ready);
+}
+
+function goPrevious() {
+  if (currentQuestion > 0) {
+    goToQuestion(currentQuestion - 1);
+  }
+}
+
+function goNext() {
+  if (currentQuestion < activeTopic.questions.length - 1) {
+    goToQuestion(currentQuestion + 1);
+  }
+}
+
+function submitTest() {
+  if (!activeTopic || submitted) return;
+
+  if (questionReady.some(ready => !ready)) {
+    alert("View each question for at least 20 seconds before submitting. You can jump between question numbers.");
+    return;
+  }
+
+  const missing = answers.filter(answer => answer === null).length;
+  const message = missing
+    ? `You have ${missing} unanswered question(s). Submit anyway?`
+    : "Submit this test now? You cannot change your answers afterward.";
+
+  if (!confirm(message)) return;
+
+  submitted = true;
+  clearInterval(timerId);
+  document.getElementById("timer-box").classList.add("hidden");
+
+  const correct = answers.reduce((count, answer, index) =>
+    count + (answer !== null && answer === activeTopic.questions[index].answer ? 1 : 0), 0);
+  const incorrect = answers.reduce((count, answer, index) =>
+    count + (answer !== null && answer !== activeTopic.questions[index].answer ? 1 : 0), 0);
+  const unanswered = answers.filter(answer => answer === null).length;
+  const totalMarks = activeTopic.questions.length * MARKS_PER_CORRECT;
+  const marks = correct * MARKS_PER_CORRECT - incorrect * WRONG_MARKS;
+  const percentage = (marks / totalMarks) * 100;
+  const passed = percentage >= 70;
+
+  const result = {
+    topic: activeTopic.title,
+    score: marks,
+    marks,
+    totalMarks,
+    total: activeTopic.questions.length,
+    correct,
+    incorrect,
+    unanswered,
+    percentage,
+    passed,
+    date: new Date().toISOString()
+  };
+
+  try {
+    const saved = readResults();
+    saved.push(result);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+  } catch {
+    alert("The test is complete, but this browser could not save the result.");
+  }
+
+  showReview({ correct, incorrect, unanswered, marks, totalMarks, percentage, passed });
+  history.pushState({ screen: "review" }, "", "#review");
+}
+
+function showReview(result) {
+  showView("review");
+  clearMathTypesetting(reviewView);
+  document.getElementById("review-title").textContent = activeTopic.title;
+  document.getElementById("score").textContent =
+    `Score: ${result.marks} / ${result.totalMarks} marks (${result.percentage.toFixed(1)}%) · ${result.correct} correct · ${result.incorrect} wrong · ${result.unanswered} unanswered`;
+  const status = document.getElementById("pass-status");
+  status.textContent = result.passed
+    ? "Passed — great work!"
+    : "Needs more efforts — keep practising.";
+  status.className = result.passed
+    ? "sticky top-20 z-10 mt-4 inline-block rounded-xl bg-green-900 px-4 py-3 font-extrabold text-green-200 shadow-lg"
+    : "sticky top-20 z-10 mt-4 inline-block rounded-xl bg-amber-900 px-4 py-3 font-extrabold text-amber-200 shadow-lg";
+
+  const container = document.getElementById("review-questions");
+  container.replaceChildren();
+
+  activeTopic.questions.forEach((question, index) => {
+    const card = document.createElement("article");
+    card.className = "rounded-xl border border-gray-200 bg-gray-50 p-5";
+
+    const heading = document.createElement("h3");
+    heading.className = "math-content font-bold";
+    heading.textContent = `${index + 1}. ${question.text}`;
+
+    const selected = document.createElement("p");
+    selected.className = "math-content mt-3";
+    selected.textContent = answers[index] === null
+      ? "Your answer: Not answered"
+      : `Your answer: ${question.choices[answers[index]]}`;
+
+    const awarded = document.createElement("p");
+    awarded.className = "mt-2 text-sm font-semibold";
+    awarded.textContent = answers[index] === null
+      ? "Marks for this question: 0 (unanswered)"
+      : answers[index] === question.answer
+        ? `Marks for this question: +${MARKS_PER_CORRECT}`
+        : `Marks for this question: −${WRONG_MARKS}`;
+
+    const correctAnswer = document.createElement("p");
+    correctAnswer.className = "math-content mt-2 text-green-400";
+    correctAnswer.textContent =
+      `Correct answer: ${question.choices[question.answer]}`;
+
+    const explanation = document.createElement("p");
+    explanation.className = "math-content mt-3 text-sm text-gray-500";
+    explanation.textContent = `Explanation: ${question.explanation}`;
+
+    card.append(heading, selected, correctAnswer, awarded, explanation);
+    container.appendChild(card);
+  });
+
+  typesetMath(container);
+
+  renderResults();
+}
+
+function returnHome() {
+  clearInterval(timerId);
+  activeTopic = null;
+  answers = [];
+  document.getElementById("timer-box").classList.add("hidden");
+  showView("home");
+  renderResults();
+  history.pushState({ screen: "home" }, "", "#home");
+}
+
+function goBack() {
+  if (!activeTopic || submitted) return;
+
+  if (currentQuestion > 0) {
+    goPrevious();
+    return;
+  }
+
+  if (confirm("Leave this test? Your current answers will be lost.")) {
+    clearInterval(timerId);
+    activeTopic = null;
+    answers = [];
+    document.getElementById("timer-box").classList.add("hidden");
+    showView("home");
+    renderResults();
+    history.pushState({ screen: "home" }, "", "#home");
+  }
+}
+
+window.addEventListener("popstate", () => {
+  if (activeTopic && !submitted) {
+    // Keep the browser/system Back action inside the active test.
+    history.pushState({ screen: "test" }, "", "#test");
+    goBack();
+  } else {
+    showView("home");
+    renderResults();
+  }
+});
+
+document.getElementById("cancel-start").addEventListener("click", () => {
+  selectedTopic = null;
+  startDialog.close();
+});
+
+document.getElementById("start-test").addEventListener("click", startTest);
+document.getElementById("previous").addEventListener("click", goPrevious);
+document.getElementById("next").addEventListener("click", goNext);
+document.getElementById("submit").addEventListener("click", () => submitTest(false));
+document.getElementById("back-home").addEventListener("click", goBack);
+document.getElementById("return-home").addEventListener("click", returnHome);
+
+document.getElementById("clear-results").addEventListener("click", () => {
+  if (!confirm("Delete all saved results from this browser?")) return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    renderResults();
+  } catch {
+    alert("Saved results could not be cleared.");
+  }
+});
+
+renderTopics();
+renderResults();
+</script>
+</body>
+</html>
