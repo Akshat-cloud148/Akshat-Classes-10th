@@ -106,6 +106,7 @@
   }
   #timer-box { text-align: right; line-height: 1.25; }
   #question-clock-label { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); }
+  #overall-clock-label { display: block; font-size: .68rem; font-weight: 500; color: var(--muted); }
 
   /* Let long equations scroll within the screen instead of being clipped. */
   .math-content { min-width: 0; overflow-wrap: anywhere; }
@@ -130,9 +131,9 @@
 <header class="sticky top-0 z-10 border-b border-gray-200">
   <div class="max-w-4xl mx-auto px-4 py-4 flex justify-between items-center">
     <h1 class="text-xl font-extrabold text-blue-400">Akshat Classes</h1>
-    <div id="timer-box" class="hidden rounded-full border border-gray-200 px-3 py-2 font-bold">
-      <span id="question-clock-label">Question time left</span>
-      <span id="timer">00:25</span>
+    <div id="timer-box" class="hidden flex-wrap justify-end gap-x-5 gap-y-1 rounded-2xl border border-gray-200 px-4 py-2 font-bold">
+      <span><span id="overall-clock-label">Quiz time left</span><span id="overall-timer">00:00</span></span>
+      <span><span id="question-clock-label">Current question time</span><span id="timer">00:25</span></span>
     </div>
   </div>
 </header>
@@ -145,6 +146,10 @@
       <div class="sticky-note mx-auto mt-5 text-left">
         <p class="text-xs font-extrabold uppercase tracking-wider">Student ID note</p>
         <p id="student-welcome" class="mt-1 font-semibold">Enter the student's name to begin.</p>
+      </div>
+      <div class="mt-6 flex flex-wrap items-center justify-center gap-4">
+        <button id="home-start-quiz" type="button" class="rounded-xl bg-blue-600 px-6 py-3 font-bold text-white shadow-lg hover:bg-blue-500">Take a quiz</button>
+        <a href="direct-quizzes.html" class="text-sm text-blue-400 underline">Open direct quiz list</a>
       </div>
     </div>
 
@@ -213,12 +218,14 @@
       <p id="pass-status" class="mt-4 inline-block rounded-xl px-4 py-3 font-extrabold" role="status"></p>
       <div id="result-stats" class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-4"></div>
       <p id="answer-key-status" class="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm"></p>
+      <button id="host-unlock-review" class="mt-3 rounded-xl border border-blue-400 px-4 py-2 text-sm font-bold text-blue-300">Host: unlock answer key with PIN</button>
       <div id="review-questions" class="mt-6 grid gap-4"></div>
       <button id="return-home" class="mt-6 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white">
         Return to home
       </button>
     </div>
   </section>
+
 </main>
 
 <dialog id="start-dialog" class="w-[min(92vw,440px)] rounded-2xl border border-gray-200 bg-white p-6 text-white backdrop:bg-black/70">
@@ -1643,7 +1650,1752 @@ const quizData = {
       "explanation": "True current without the ammeter: $I_{\\text{true}} = 10 / 9.5 \\approx 1.0526\\text{ A}$. Measured current with the ammeter in series: $I_{\\text{measured}} = 10 / (9.5 + 0.5) = 1.0\\text{ A}$. Error $= |1.0 - 1.0526| / 1.0526 = 0.0526 / 1.0526 \\approx 5\\%$."
     }
   ]
+},
+
+{
+  "id": "rise_of_nationalism_in_europe_(easy)",
+  "title": "HISTORY The Rise of Nationalism in Europe - easy",
+  "subject": "social studies",
+  "minutes": 50,
+  "questions": [
+    {
+      "text": "What did nationalism primarily mean in nineteenth-century Europe?",
+      "choices": [
+        "Loyalty towards a king or monarch",
+        "A feeling of collective identity and shared political consciousness among people",
+        "Support for the expansion of empires",
+        "Establishment of religious supremacy"
+      ],
+      "answer": 1,
+      "explanation": "Nationalism developed as a feeling of collective identity among people who considered themselves part of a common nation. It encouraged people to demand political unity, independence and self-government rather than remain subjects of dynastic rulers."
+    },
+    {
+      "text": "Which event is generally considered the first clear expression of nationalism in Europe?",
+      "choices": [
+        "The Congress of Vienna",
+        "The French Revolution of 1789",
+        "The Russian Revolution",
+        "The Industrial Revolution"
+      ],
+      "answer": 1,
+      "explanation": "The French Revolution of 1789 is considered the first clear expression of nationalism in Europe. It transferred sovereignty from the monarchy to the body of French citizens and introduced the idea that the nation was formed by its people."
+    },
+    {
+      "text": "Which of the following measures was introduced by French revolutionaries to create a sense of collective identity?",
+      "choices": [
+        "Establishment of regional customs barriers",
+        "Promotion of separate provincial identities",
+        "Introduction of a uniform system of weights and measures",
+        "Restoration of feudal privileges"
+      ],
+      "answer": 2,
+      "explanation": "French revolutionaries introduced uniform laws, a common national language, a centralised administrative system and standardised weights and measures. These measures helped create a common identity among French citizens."
+    },
+    {
+      "text": "What was the significance of the ideas of 'La Patrie' and 'Le Citoyen' during the French Revolution?",
+      "choices": [
+        "They represented the power of the monarchy",
+        "They emphasised the nation as the fatherland and citizens as equal members",
+        "They promoted the authority of the Church",
+        "They supported the division of France into independent provinces"
+      ],
+      "answer": 1,
+      "explanation": "La Patrie meant the fatherland and Le Citoyen meant the citizen. These ideas emphasised a united community enjoying equal rights under a constitution, replacing the older concept of subjects ruled by an absolute monarch."
+    },
+    {
+      "text": "Which flag was adopted by the French revolutionaries as the national flag?",
+      "choices": [
+        "Red flag",
+        "White flag",
+        "Tricolour flag",
+        "Blue and yellow flag"
+      ],
+      "answer": 2,
+      "explanation": "The French revolutionaries adopted the tricolour flag consisting of blue, white and red. It became a symbol of the French nation and replaced the royal standard."
+    },
+    {
+      "text": "Who introduced the Civil Code of 1804, commonly known as the Napoleonic Code?",
+      "choices": [
+        "Otto von Bismarck",
+        "Napoleon Bonaparte",
+        "Giuseppe Mazzini",
+        "Duke Metternich"
+      ],
+      "answer": 1,
+      "explanation": "Napoleon Bonaparte introduced the Civil Code in 1804. It established equality before the law, secured the right to property and abolished privileges based on birth, helping modernise the legal system."
+    },
+    {
+      "text": "Which of the following was NOT a feature of the Napoleonic Code?",
+      "choices": [
+        "Equality before the law",
+        "Abolition of privileges based on birth",
+        "Right to property",
+        "Restoration of feudal privileges"
+      ],
+      "answer": 3,
+      "explanation": "The Napoleonic Code abolished privileges based on birth and established equality before the law. It did not restore feudal privileges. However, it also limited women's rights and placed them under the authority of their fathers and husbands."
+    },
+    {
+      "text": "Why did people in the territories conquered by Napoleon initially welcome French armies?",
+      "choices": [
+        "They wanted to restore absolute monarchy",
+        "They expected the end of feudalism and the introduction of equality before law",
+        "They wanted to abolish all forms of trade",
+        "They wanted to establish French colonies in their territories"
+      ],
+      "answer": 1,
+      "explanation": "Initially, French armies were welcomed because they brought ideas of liberty, equality before the law and the abolition of feudal restrictions. Later, French occupation became unpopular due to taxation, censorship, forced conscription and political domination."
+    },
+    {
+      "text": "What was the primary meaning of liberalism in the political sense during nineteenth-century Europe?",
+      "choices": [
+        "Freedom for the monarchy to rule without restrictions",
+        "Equality before the law and government by consent",
+        "Control of government by religious institutions",
+        "Restoration of aristocratic privileges"
+      ],
+      "answer": 1,
+      "explanation": "Political liberalism emphasised individual freedom, equality before the law, representative government and government by consent. However, political rights were generally restricted to property-owning men, excluding women and poorer sections."
+    },
+    {
+      "text": "In nineteenth-century Europe, what did economic liberalism mainly advocate?",
+      "choices": [
+        "Restrictions on trade between states",
+        "Abolition of private property",
+        "Freedom of markets and removal of trade barriers",
+        "Complete government control over production"
+      ],
+      "answer": 2,
+      "explanation": "Economic liberalism supported freedom of markets, movement of goods and capital, and the removal of restrictions imposed by states. It encouraged economic integration and the development of a common market."
+    },
+    {
+      "text": "Which organisation was established in 1834 under the leadership of Prussia to remove tariff barriers among German states?",
+      "choices": [
+        "Holy Alliance",
+        "Zollverein",
+        "Frankfurt Parliament",
+        "German Confederation"
+      ],
+      "answer": 1,
+      "explanation": "The Zollverein was a customs union formed in 1834 at the initiative of Prussia. It abolished tariff barriers and reduced the number of currencies, promoting economic unity among the German states."
+    },
+    {
+      "text": "Why was the Zollverein important for German unification?",
+      "choices": [
+        "It established a common German emperor",
+        "It created economic integration among German states",
+        "It abolished all German monarchies",
+        "It immediately established a democratic republic"
+      ],
+      "answer": 1,
+      "explanation": "The Zollverein integrated German states economically by removing customs barriers and simplifying currency arrangements. This strengthened economic cooperation and helped create conditions favourable to political unification."
+    },
+    {
+      "text": "Which political ideology supported the preservation of traditional institutions such as monarchy, the Church and social hierarchies?",
+      "choices": [
+        "Liberalism",
+        "Socialism",
+        "Conservatism",
+        "Radicalism"
+      ],
+      "answer": 2,
+      "explanation": "Conservatism supported traditional institutions such as monarchy, the Church, established social hierarchies and family structures. After 1815, conservatives also recognised that modernisation and gradual change could strengthen traditional institutions."
+    },
+    {
+      "text": "Which of the following was the main objective of the Congress of Vienna held in 1815?",
+      "choices": [
+        "To spread republican governments throughout Europe",
+        "To restore conservative monarchies and establish a new balance of power",
+        "To establish a unified German nation",
+        "To abolish all European monarchies"
+      ],
+      "answer": 1,
+      "explanation": "The Congress of Vienna aimed to undo many territorial and political changes introduced during the Napoleonic era. It sought to restore conservative monarchies and establish a balance of power to prevent future French expansion."
+    },
+    {
+      "text": "Who hosted the Congress of Vienna in 1815?",
+      "choices": [
+        "Otto von Bismarck",
+        "Duke Metternich",
+        "Giuseppe Garibaldi",
+        "Louis Philippe"
+      ],
+      "answer": 1,
+      "explanation": "The Congress of Vienna was hosted by Austrian Chancellor Duke Metternich. Representatives of major European powers met to redraw the political map of Europe after Napoleon's defeat."
+    },
+    {
+      "text": "Which dynasty was restored to power in France after Napoleon's defeat?",
+      "choices": [
+        "Hohenzollern dynasty",
+        "Bourbon dynasty",
+        "Habsburg dynasty",
+        "Romanov dynasty"
+      ],
+      "answer": 1,
+      "explanation": "The Bourbon dynasty was restored to power in France after Napoleon's defeat. Louis XVIII, the younger brother of Louis XVI, became king. France also lost the territories it had annexed under Napoleon."
+    },
+    {
+      "text": "Which of the following territories was given to Prussia as part of the territorial rearrangements made at the Congress of Vienna?",
+      "choices": [
+        "Northern Italy",
+        "A part of Saxony and important territories on its western frontier",
+        "The entire Austrian Empire",
+        "The whole of Switzerland"
+      ],
+      "answer": 1,
+      "explanation": "Prussia received important territories on its western frontiers, including a portion of Saxony. These territorial changes were intended to strengthen Prussia and create a balance of power in Europe."
+    },
+    {
+      "text": "What was the main purpose of the conservative regimes established after 1815?",
+      "choices": [
+        "To encourage unrestricted democratic revolutions",
+        "To suppress activities that challenged monarchical authority",
+        "To promote universal adult suffrage",
+        "To abolish censorship and press restrictions"
+      ],
+      "answer": 1,
+      "explanation": "Conservative regimes sought to maintain traditional institutions and suppress revolutionary and nationalist activities. They imposed censorship on newspapers, books, plays and songs to prevent the spread of liberal and nationalist ideas."
+    },
+    {
+      "text": "What did the term 'Utopian' refer to in the context of early nineteenth-century European nationalism?",
+      "choices": [
+        "A practical military strategy",
+        "An imagined or ideal vision of a society",
+        "A traditional European monarchy",
+        "A treaty signed between European powers"
+      ],
+      "answer": 1,
+      "explanation": "Utopian refers to a vision of a society that is considered ideal but is unlikely to exist in reality. In the context of European nationalism, it described imagined communities and ideals of political unity and freedom."
+    },
+    {
+      "text": "Who was Giuseppe Mazzini?",
+      "choices": [
+        "A conservative Austrian diplomat",
+        "An Italian revolutionary who advocated a united republican Italy",
+        "The first German emperor",
+        "A French monarch"
+      ],
+      "answer": 1,
+      "explanation": "Giuseppe Mazzini was an Italian revolutionary who believed that Italy should be united as an independent republic. He founded Young Italy in Marseilles in 1831 and Young Europe in Berne in 1833."
+    },
+    {
+      "text": "What was the main objective of Giuseppe Mazzini's organisation Young Italy?",
+      "choices": [
+        "To restore Austrian rule over Italy",
+        "To establish a unified Italian republic",
+        "To strengthen the power of the Pope",
+        "To divide Italy into separate kingdoms"
+      ],
+      "answer": 1,
+      "explanation": "Young Italy was founded by Mazzini in 1831 to promote the unification of Italy as a single, independent republican state. It aimed to inspire young people to fight against fragmented and foreign-dominated rule."
+    },
+    {
+      "text": "Why were the liberal revolutions of 1848 important in European history?",
+      "choices": [
+        "They completely ended monarchy throughout Europe",
+        "They expressed demands for constitutional government, national unity and political rights",
+        "They restored feudalism in every European country",
+        "They led directly to the unification of all European states"
+      ],
+      "answer": 1,
+      "explanation": "The revolutions of 1848 involved demands for constitutionalism, national unification, freedom of the press and political participation. Although many revolutions failed in the short term, they significantly influenced European political developments."
+    },
+    {
+      "text": "Which social groups played an important role in the liberal-nationalist movements of 1848?",
+      "choices": [
+        "Only kings and emperors",
+        "Educated middle classes, professionals, businessmen and artisans",
+        "Only the clergy",
+        "Only large landowners"
+      ],
+      "answer": 1,
+      "explanation": "Educated middle-class groups, including professionals, businessmen, artisans and intellectuals, played an important role in the liberal-nationalist movements of 1848. They demanded constitutionalism, national unity and political freedoms."
+    },
+    {
+      "text": "Where did the Frankfurt Parliament meet in 1848?",
+      "choices": [
+        "Palace of Versailles",
+        "St Paul's Church",
+        "Palace of Vienna",
+        "Berlin Royal Palace"
+      ],
+      "answer": 1,
+      "explanation": "The Frankfurt Parliament convened in St Paul's Church in Frankfurt in May 1848. It was formed by elected representatives who sought to establish a unified German nation under a constitutional monarchy."
+    },
+    {
+      "text": "Who was offered the crown of a united Germany by the Frankfurt Parliament?",
+      "choices": [
+        "King Wilhelm I of Prussia",
+        "Friedrich Wilhelm IV, King of Prussia",
+        "Otto von Bismarck",
+        "Napoleon III"
+      ],
+      "answer": 1,
+      "explanation": "The Frankfurt Parliament offered the crown of a united Germany to Friedrich Wilhelm IV, King of Prussia. He rejected the offer because he did not accept a crown given by an elected assembly rather than by German princes."
+    },
+    {
+      "text": "Why did the Frankfurt Parliament ultimately fail?",
+      "choices": [
+        "It received excessive military support from Austria",
+        "It lacked support from the monarchy and military, and faced opposition from powerful social groups",
+        "It successfully established a united Germany",
+        "It was supported by all European conservative powers"
+      ],
+      "answer": 1,
+      "explanation": "The Frankfurt Parliament failed because it lacked the support of the monarchy and military. Its representatives were unable to secure cooperation from powerful social groups, and the Prussian king rejected the crown offered by the assembly."
+    },
+    {
+      "text": "What was the position of women in the Frankfurt Parliament?",
+      "choices": [
+        "Women had equal voting and membership rights",
+        "Women were allowed to become members of the executive",
+        "Women were admitted only as observers in the visitors' gallery",
+        "Women controlled the proceedings"
+      ],
+      "answer": 2,
+      "explanation": "Women actively participated in liberal and nationalist movements, but they were denied political rights. They were admitted only as observers in the visitors' gallery of the Frankfurt Parliament and could not become its elected members."
+    },
+    {
+      "text": "Who played the leading role in the unification of Germany?",
+      "choices": [
+        "Giuseppe Mazzini",
+        "Otto von Bismarck",
+        "Garibaldi",
+        "Duke Metternich"
+      ],
+      "answer": 1,
+      "explanation": "Otto von Bismarck, the Chief Minister of Prussia, played the leading role in German unification. He followed a policy of military strength and diplomacy, using the Prussian army to achieve national unity."
+    },
+    {
+      "text": "Which policy was followed by Otto von Bismarck to achieve German unification?",
+      "choices": [
+        "Non-violence and peaceful protests alone",
+        "Military force and diplomatic alliances",
+        "Religious conversion",
+        "Economic isolation"
+      ],
+      "answer": 1,
+      "explanation": "Bismarck pursued a policy of military strength and diplomacy. Prussia fought three wars against Denmark, Austria and France over seven years, leading to the unification of Germany."
+    },
+    {
+      "text": "Against which three countries did Prussia fight wars that led to German unification?",
+      "choices": [
+        "Russia, Britain and Italy",
+        "Denmark, Austria and France",
+        "Spain, Portugal and Belgium",
+        "Switzerland, Netherlands and Russia"
+      ],
+      "answer": 1,
+      "explanation": "Prussia fought wars against Denmark in 1864, Austria in 1866 and France in 1870–71. These victories under Bismarck's leadership paved the way for German unification."
+    },
+    {
+      "text": "When and where was the German Empire proclaimed?",
+      "choices": [
+        "1848 at Frankfurt",
+        "1871 at the Palace of Versailles",
+        "1815 at Vienna",
+        "1861 at Rome"
+      ],
+      "answer": 1,
+      "explanation": "The German Empire was proclaimed in January 1871 in the Hall of Mirrors at the Palace of Versailles in France. This event marked the culmination of German unification under Prussian leadership."
+    },
+    {
+      "text": "Who was proclaimed the German Emperor in January 1871?",
+      "choices": [
+        "Friedrich Wilhelm IV",
+        "Wilhelm I",
+        "Otto von Bismarck",
+        "Napoleon III"
+      ],
+      "answer": 1,
+      "explanation": "Prussian King Wilhelm I was proclaimed German Emperor in January 1871 at Versailles. Otto von Bismarck was appointed the first Chancellor of the newly unified German Empire."
+    },
+    {
+      "text": "Which kingdom played the leading role in the unification of Italy?",
+      "choices": [
+        "Kingdom of Naples",
+        "Kingdom of Sardinia-Piedmont",
+        "Kingdom of Sicily",
+        "Papal States"
+      ],
+      "answer": 1,
+      "explanation": "The Kingdom of Sardinia-Piedmont, ruled by the House of Savoy, played the leading role in Italian unification. Its ruler and chief minister worked towards bringing the different Italian states together."
+    },
+    {
+      "text": "Who was the Chief Minister of Sardinia-Piedmont who played an important role in Italian unification?",
+      "choices": [
+        "Giuseppe Garibaldi",
+        "Count Camillo de Cavour",
+        "Giuseppe Mazzini",
+        "Victor Emmanuel III"
+      ],
+      "answer": 1,
+      "explanation": "Count Camillo de Cavour was the Chief Minister of Sardinia-Piedmont. He used diplomacy and military alliances, particularly with France, to defeat Austrian forces and expand Sardinia-Piedmont's influence."
+    },
+    {
+      "text": "Who led the armed volunteers known as the Red Shirts during the Italian unification movement?",
+      "choices": [
+        "Cavour",
+        "Garibaldi",
+        "Mazzini",
+        "Metternich"
+      ],
+      "answer": 1,
+      "explanation": "Giuseppe Garibaldi led the armed volunteers known as the Red Shirts. In 1860, they marched into South Italy and the Kingdom of the Two Sicilies, helping to bring these territories under Sardinia-Piedmont."
+    },
+    {
+      "text": "Who became the king of united Italy in 1861?",
+      "choices": [
+        "Giuseppe Mazzini",
+        "Victor Emmanuel II",
+        "Giuseppe Garibaldi",
+        "Count Cavour"
+      ],
+      "answer": 1,
+      "explanation": "Victor Emmanuel II, the ruler of Sardinia-Piedmont, was proclaimed king of united Italy in 1861. However, Italian unification was not yet complete, as Venetia and Rome were incorporated later."
+    },
+    {
+      "text": "Which territories were incorporated into the Kingdom of Italy after its initial proclamation in 1861?",
+      "choices": [
+        "Only Sardinia and Sicily",
+        "Venetia in 1866 and Rome in 1870",
+        "Austria and Hungary in 1865",
+        "France and Belgium in 1871"
+      ],
+      "answer": 1,
+      "explanation": "After the proclamation of the Kingdom of Italy in 1861, Venetia was incorporated in 1866 and Rome in 1870. These developments completed the major stages of Italian unification."
+    },
+    {
+      "text": "Which of the following best describes the process of British nation-state formation?",
+      "choices": [
+        "It was achieved through one sudden revolution",
+        "It was the result of a long process of parliamentary and political consolidation",
+        "It was achieved entirely through foreign military intervention",
+        "It was based on the division of England into independent states"
+      ],
+      "answer": 1,
+      "explanation": "The formation of the British nation-state was a long process rather than the result of a sudden revolution. England gradually established its dominance over Scotland, Wales and Ireland through political, economic and military measures."
+    },
+    {
+      "text": "Which Act of 1707 created the United Kingdom of Great Britain?",
+      "choices": [
+        "Act of Union",
+        "Treaty of Vienna",
+        "Treaty of Versailles",
+        "Napoleonic Code"
+      ],
+      "answer": 0,
+      "explanation": "The Act of Union of 1707 united England and Scotland to form the United Kingdom of Great Britain. England dominated the political institutions of the newly formed state."
+    },
+    {
+      "text": "How did the British government treat Scottish culture after the Act of Union?",
+      "choices": [
+        "It encouraged complete independence for Scotland",
+        "It attempted to suppress distinctive Scottish culture and institutions",
+        "It established a separate Scottish empire",
+        "It abolished the English monarchy"
+      ],
+      "answer": 1,
+      "explanation": "The British government attempted to suppress Scottish cultural and political independence. The Scottish Highlanders faced restrictions on their traditional dress, Gaelic language and cultural practices, reflecting English dominance."
+    },
+    {
+      "text": "What was the primary objective of the Greek struggle for independence?",
+      "choices": [
+        "To become part of the Austrian Empire",
+        "To end Ottoman rule and establish an independent Greek nation",
+        "To restore the Roman Empire",
+        "To unite Greece with Russia"
+      ],
+      "answer": 1,
+      "explanation": "Greece had been under Ottoman rule since the fifteenth century. Greek nationalists began a struggle for independence in 1821, inspired by revolutionary ideas and support from other Europeans."
+    },
+    {
+      "text": "In which year was Greece recognised as an independent nation through the Treaty of Constantinople?",
+      "choices": [
+        "1815",
+        "1821",
+        "1832",
+        "1848"
+      ],
+      "answer": 2,
+      "explanation": "The Treaty of Constantinople of 1832 recognised Greece as an independent nation. The Greek struggle had begun in 1821 and received support from Greek exiles and many Europeans."
+    },
+    {
+      "text": "Why did the Balkan region become an area of intense nationalist tension in the nineteenth century?",
+      "choices": [
+        "It was completely free from foreign influence",
+        "It contained diverse ethnic groups seeking independence from Ottoman rule and had competing territorial ambitions",
+        "It was controlled entirely by one democratic government",
+        "It had no strategic importance for European powers"
+      ],
+      "answer": 1,
+      "explanation": "The Balkans contained diverse ethnic and national groups, many of whom sought independence from Ottoman rule. Competing nationalist claims, territorial ambitions and the intervention of major European powers made the region highly unstable."
+    },
+    {
+      "text": "Which empire controlled a large part of the Balkan region before its decline?",
+      "choices": [
+        "British Empire",
+        "Ottoman Empire",
+        "French Empire",
+        "Spanish Empire"
+      ],
+      "answer": 1,
+      "explanation": "A large part of the Balkan region was under Ottoman control. As the Ottoman Empire weakened, different ethnic communities began asserting their independence and national identities."
+    },
+    {
+      "text": "What was the main purpose of using female allegorical figures such as Marianne and Germania?",
+      "choices": [
+        "To represent particular royal families",
+        "To personify the nation and give an abstract idea a concrete visual form",
+        "To represent the military power of foreign empires",
+        "To promote religious institutions"
+      ],
+      "answer": 1,
+      "explanation": "Female allegorical figures personified nations and made the abstract concept of a nation visually understandable. They represented national unity, liberty and collective identity through recognisable symbols."
+    },
+    {
+      "text": "Which female allegorical figure represented the French nation?",
+      "choices": [
+        "Germania",
+        "Marianne",
+        "Britannia",
+        "Libertas"
+      ],
+      "answer": 1,
+      "explanation": "Marianne represented the French nation. Her characteristics were drawn from symbols of liberty and the Republic, including the red cap, the tricolour and the cockade."
+    },
+    {
+      "text": "Which female allegorical figure represented the German nation?",
+      "choices": [
+        "Marianne",
+        "Germania",
+        "Britannia",
+        "Europa"
+      ],
+      "answer": 1,
+      "explanation": "Germania was the allegorical representation of the German nation. She was often depicted wearing a crown of oak leaves, which symbolised heroism."
+    },
+    {
+      "text": "What did the broken chains symbolise in nationalist allegorical representations?",
+      "choices": [
+        "Military defeat",
+        "Freedom from oppression and bondage",
+        "Economic prosperity",
+        "Royal authority"
+      ],
+      "answer": 1,
+      "explanation": "Broken chains symbolised freedom from slavery, oppression and bondage. Such visual symbols were used to communicate the nationalist ideals of liberty and independence."
+    },
+    {
+      "text": "What did the sword symbolise in the representation of Germania?",
+      "choices": [
+        "Peaceful trade",
+        "Readiness to fight for the nation",
+        "Religious tolerance",
+        "Economic equality"
+      ],
+      "answer": 1,
+      "explanation": "The sword represented Germania's readiness to fight for the German nation. Other symbols included the crown of oak leaves for heroism, the black-red-gold tricolour and the breastplate with the eagle."
+    },
+    {
+      "text": "Which combination correctly matches the symbols with their meanings in nationalist allegories?",
+      "choices": [
+        "Oak leaves - Peace; Broken chains - Monarchy",
+        "Broken chains - Freedom; Crown of oak leaves - Heroism",
+        "Sword - Trade; Red cap - Feudalism",
+        "Olive branch - War; Tricolour - Royal authority"
+      ],
+      "answer": 1,
+      "explanation": "Broken chains represented freedom from oppression, while a crown of oak leaves symbolised heroism. The sword indicated readiness to fight, and the olive branch symbolised the desire for peace."
+    },
+    {
+      "text": "What was the significance of the Treaty of Vienna of 1815 in relation to France?",
+      "choices": [
+        "France gained territories from Prussia",
+        "The Bourbon dynasty was restored and France lost territories annexed under Napoleon",
+        "France became a republic",
+        "France was united with Germany"
+      ],
+      "answer": 1,
+      "explanation": "The Treaty of Vienna restored the Bourbon monarchy in France and reversed many Napoleonic territorial changes. France lost the territories it had annexed under Napoleon, while the European powers attempted to create a stable balance of power."
+    },
+    {
+      "text": "Which statement best explains the relationship between nationalism and imperialism in the Balkans?",
+      "choices": [
+        "Nationalism eliminated all conflicts between Balkan communities",
+        "Competing national aspirations and imperial ambitions intensified tensions",
+        "Imperial powers completely withdrew from the region",
+        "All Balkan communities supported a single common empire"
+      ],
+      "answer": 1,
+      "explanation": "As Balkan communities sought independence, they also developed competing territorial claims. European powers such as Russia, Germany, England and Austria-Hungary tried to increase their influence, intensifying nationalist rivalries and conflicts."
+    },
+    {
+      "text": "Which statement correctly describes the role of Romanticism in the development of nationalism in Europe?",
+      "choices": [
+        "It promoted only industrial and commercial development",
+        "It emphasised emotions, cultural heritage, folk traditions and shared history",
+        "It rejected the use of national languages",
+        "It supported the restoration of feudal privileges"
+      ],
+      "answer": 1,
+      "explanation": "Romanticism was a cultural movement that emphasised emotions, intuition and mystical feelings. Romantic artists and thinkers promoted folk songs, poetry, language and cultural traditions to develop a sense of shared national identity."
+    },
+    {
+      "text": "Why did Johann Gottfried Herder consider folk culture important for nationalism?",
+      "choices": [
+        "He believed folk culture should be replaced by foreign traditions",
+        "He believed the true spirit of a nation could be discovered through its folk songs, poetry and dances",
+        "He supported the abolition of regional languages",
+        "He believed national identity depended only on military strength"
+      ],
+      "answer": 1,
+      "explanation": "Herder believed that the true spirit of a nation, or Volksgeist, could be discovered through its folk culture. Folk songs, poetry, dances and popular traditions helped create a sense of collective cultural identity."
+    },
+    {
+      "text": "Which statement about the relationship between liberalism and women's rights in nineteenth-century Europe is correct?",
+      "choices": [
+        "Women enjoyed universal voting rights in all European countries",
+        "Liberal nationalism generally restricted political rights to property-owning men",
+        "Women were completely absent from nationalist movements",
+        "Women controlled most European parliaments"
+      ],
+      "answer": 1,
+      "explanation": "Although liberalism promoted equality and individual freedom, political rights were generally restricted to property-owning men. Women participated in nationalist movements but were denied voting rights and equal political representation."
+    }
+  ]
+},
+  
+{
+  "id": "nationalism_in_india_class10",
+  "title": "HISTORY Nationalism in India -EASY",
+  "subject": "social studies",
+  "minutes": 50,
+  "questions": [
+    {
+      "text": "Which major event created new economic and political situations in India during the First World War?",
+      "choices": [
+        "The Industrial Revolution",
+        "The First World War",
+        "The Russian Revolution",
+        "The French Revolution"
+      ],
+      "answer": 1,
+      "explanation": "The First World War created a new economic and political situation in India. Defence expenditure increased, taxes were raised, prices rose sharply and forced recruitment took place in rural areas. These developments increased hardship and resentment against British rule."
+    },
+    {
+      "text": "What was the main economic impact of the First World War on India?",
+      "choices": [
+        "Prices declined continuously",
+        "Imports increased and Indian industries collapsed",
+        "Prices increased and taxes were raised to finance war expenditure",
+        "All agricultural taxes were abolished"
+      ],
+      "answer": 2,
+      "explanation": "The British government financed war expenditure through increased taxes, customs duties and income tax. Prices nearly doubled between 1913 and 1918, creating severe hardship for ordinary people."
+    },
+    {
+      "text": "What was the meaning of Satyagraha as understood by Mahatma Gandhi?",
+      "choices": [
+        "Use of armed rebellion to overthrow the government",
+        "Force of truth and the need to search for truth through non-violent resistance",
+        "Complete withdrawal from political activities",
+        "Acceptance of injustice for maintaining peace"
+      ],
+      "answer": 1,
+      "explanation": "Satyagraha emphasised the power of truth and the search for truth. Gandhi believed that if the cause was true and the struggle was against injustice, physical force was unnecessary. Non-violence and persuasion could help achieve the desired objective."
+    },
+    {
+      "text": "In which year did Mahatma Gandhi return to India from South Africa?",
+      "choices": [
+        "1905",
+        "1915",
+        "1917",
+        "1920"
+      ],
+      "answer": 1,
+      "explanation": "Mahatma Gandhi returned to India from South Africa in January 1915. In South Africa, he had successfully fought against racial discrimination through the method of Satyagraha."
+    },
+    {
+      "text": "In which place did Gandhi organise his first successful Satyagraha movement in India in 1917?",
+      "choices": [
+        "Kheda",
+        "Champaran",
+        "Ahmedabad",
+        "Amritsar"
+      ],
+      "answer": 1,
+      "explanation": "Gandhi organised the Champaran Satyagraha in Bihar in 1917 to support indigo cultivators who were compelled to grow indigo under oppressive plantation arrangements. It was his first major successful Satyagraha in India."
+    },
+    {
+      "text": "The Kheda Satyagraha of 1917 was organised to support which group?",
+      "choices": [
+        "Industrial workers demanding higher wages",
+        "Peasants affected by crop failure and unable to pay revenue",
+        "Indigo plantation owners",
+        "British soldiers demanding better salaries"
+      ],
+      "answer": 1,
+      "explanation": "The Kheda Satyagraha was organised in Gujarat in 1917. Peasants were unable to pay revenue because of crop failure and a plague epidemic. Gandhi supported their demand for relaxation in revenue collection."
+    },
+    {
+      "text": "Why did Gandhi organise the Ahmedabad Mill Workers' Satyagraha in 1918?",
+      "choices": [
+        "To demand the abolition of textile mills",
+        "To support workers demanding better wages",
+        "To demand separate electorates for workers",
+        "To protest against the Rowlatt Act"
+      ],
+      "answer": 1,
+      "explanation": "In 1918, Gandhi intervened in a dispute between cotton mill workers and mill owners in Ahmedabad. He supported workers demanding a wage increase and used a hunger strike as a method of non-violent protest."
+    },
+    {
+      "text": "What was the primary objective of the Rowlatt Act of 1919?",
+      "choices": [
+        "To provide complete freedom of the press",
+        "To allow the government to detain political prisoners without trial",
+        "To introduce universal adult franchise",
+        "To abolish colonial laws"
+      ],
+      "answer": 1,
+      "explanation": "The Rowlatt Act of 1919 gave the British government extraordinary powers to repress political activities. It allowed detention of political prisoners without trial for up to two years and severely restricted civil liberties."
+    },
+    {
+      "text": "Why did Mahatma Gandhi call for a nationwide hartal against the Rowlatt Act?",
+      "choices": [
+        "To celebrate British victory in the First World War",
+        "To oppose the unjust law through peaceful protest",
+        "To support the continuation of colonial rule",
+        "To demand an increase in land revenue"
+      ],
+      "answer": 1,
+      "explanation": "Gandhi opposed the Rowlatt Act because it violated basic civil liberties. He called for a nationwide hartal on 6 April 1919, during which people were asked to observe a day of fasting, prayer and suspension of work."
+    },
+    {
+      "text": "Where did the Jallianwala Bagh massacre take place?",
+      "choices": [
+        "Lahore",
+        "Amritsar",
+        "Delhi",
+        "Lucknow"
+      ],
+      "answer": 1,
+      "explanation": "The Jallianwala Bagh massacre took place in Amritsar, Punjab, on 13 April 1919. General Dyer ordered troops to fire on a peaceful gathering, causing widespread outrage across India."
+    },
+    {
+      "text": "Who ordered the firing at Jallianwala Bagh on 13 April 1919?",
+      "choices": [
+        "Lord Mountbatten",
+        "General Reginald Dyer",
+        "Lord Irwin",
+        "Lord Curzon"
+      ],
+      "answer": 1,
+      "explanation": "General Reginald Dyer ordered the troops to open fire on the crowd gathered at Jallianwala Bagh. The gathering included people who had assembled to protest against the government's repressive measures and to attend the Baisakhi fair."
+    },
+    {
+      "text": "What was the main reason for the gathering at Jallianwala Bagh on 13 April 1919?",
+      "choices": [
+        "Only a military recruitment campaign",
+        "A peaceful protest against British repression and a Baisakhi gathering",
+        "A meeting to support the Rowlatt Act",
+        "A celebration organised by the British government"
+      ],
+      "answer": 1,
+      "explanation": "Many people had gathered at Jallianwala Bagh to protest against British repression, while others had come to attend the traditional Baisakhi fair. The British authorities opened fire on the unarmed crowd."
+    },
+    {
+      "text": "What was the main objective of the Khilafat Movement?",
+      "choices": [
+        "To establish British control over Turkey",
+        "To defend the authority of the Ottoman Caliph",
+        "To demand independence for Egypt",
+        "To support the abolition of the Ottoman Empire"
+      ],
+      "answer": 1,
+      "explanation": "The Khilafat Movement was launched by Indian Muslim leaders to protect the temporal powers of the Ottoman Caliph, who was regarded by many Muslims as the spiritual head of the Islamic world. It became an important basis for Hindu-Muslim political cooperation."
+    },
+    {
+      "text": "Who were the prominent leaders of the Khilafat Movement in India?",
+      "choices": [
+        "Jawaharlal Nehru and Sardar Patel",
+        "Muhammad Ali and Shaukat Ali",
+        "Bal Gangadhar Tilak and Lala Lajpat Rai",
+        "C. R. Das and Motilal Nehru"
+      ],
+      "answer": 1,
+      "explanation": "Muhammad Ali and Shaukat Ali, popularly known as the Ali brothers, were prominent leaders of the Khilafat Movement. Gandhi supported the movement to strengthen Hindu-Muslim unity and build a broad national movement."
+    },
+    {
+      "text": "Why did Mahatma Gandhi support the Khilafat issue?",
+      "choices": [
+        "To strengthen cooperation between Hindus and Muslims in the national movement",
+        "To support British imperialism",
+        "To oppose the participation of Muslims in politics",
+        "To establish a separate Indian monarchy"
+      ],
+      "answer": 0,
+      "explanation": "Gandhi saw the Khilafat issue as an opportunity to unite Hindus and Muslims in a common struggle against British rule. He believed that a united mass movement would make the demand for Swaraj stronger."
+    },
+    {
+      "text": "When was the Non-Cooperation Movement formally adopted by the Congress?",
+      "choices": [
+        "September 1920",
+        "December 1929",
+        "April 1919",
+        "January 1930"
+      ],
+      "answer": 0,
+      "explanation": "The Non-Cooperation programme was adopted by the Congress at its special session in Calcutta in September 1920. It was subsequently ratified at the Nagpur Congress session in December 1920."
+    },
+    {
+      "text": "What was the central idea behind the Non-Cooperation Movement?",
+      "choices": [
+        "Cooperation with British institutions",
+        "Refusal to cooperate with the British government and its institutions",
+        "Armed struggle against all Indian landlords",
+        "Participation in British administrative services"
+      ],
+      "answer": 1,
+      "explanation": "The Non-Cooperation Movement was based on the idea that British rule in India survived because Indians cooperated with it. Gandhi believed that if Indians withdrew their cooperation, British rule would collapse."
+    },
+    {
+      "text": "Which of the following was a major programme of the Non-Cooperation Movement?",
+      "choices": [
+        "Promoting British-made goods",
+        "Surrendering government titles and boycotting foreign goods and institutions",
+        "Increasing cooperation with colonial courts",
+        "Encouraging the purchase of imported cloth"
+      ],
+      "answer": 1,
+      "explanation": "The movement included surrendering government titles, boycotting foreign goods, government schools, colleges, courts and legislative councils. It also promoted swadeshi goods and the use of khadi."
+    },
+    {
+      "text": "Why did the Non-Cooperation Movement initially gain widespread support among students and teachers?",
+      "choices": [
+        "They wanted to strengthen government-controlled education",
+        "They participated in the boycott of British educational institutions",
+        "They opposed the use of Indian languages",
+        "They wanted to establish British universities"
+      ],
+      "answer": 1,
+      "explanation": "Students left government-controlled schools and colleges, while teachers and headmasters resigned in response to the boycott call. Many new national educational institutions were established to provide alternatives."
+    },
+    {
+      "text": "Which incident led Mahatma Gandhi to withdraw the Non-Cooperation Movement in February 1922?",
+      "choices": [
+        "Jallianwala Bagh massacre",
+        "Chauri Chaura incident",
+        "Kakori incident",
+        "Dandi March"
+      ],
+      "answer": 1,
+      "explanation": "At Chauri Chaura in Uttar Pradesh, a peaceful demonstration turned violent and protesters set fire to a police station, killing policemen. Gandhi withdrew the Non-Cooperation Movement because he believed that the movement had become violent and people were not yet ready for disciplined mass struggle."
+    },
+    {
+      "text": "Which of the following statements best explains the participation of peasants in the Non-Cooperation Movement in Awadh?",
+      "choices": [
+        "They demanded higher land revenue",
+        "They opposed high rents, begar and oppressive landlords",
+        "They demanded the restoration of British estates",
+        "They supported the continuation of forced labour"
+      ],
+      "answer": 1,
+      "explanation": "In Awadh, peasants were led by Baba Ramchandra and demanded reduction of rents, abolition of begar and social boycott of oppressive landlords. Their struggle was directed against taluqdars and landlords who demanded exorbitant rents and other dues."
+    },
+    {
+      "text": "Who was Baba Ramchandra?",
+      "choices": [
+        "A tribal leader from Andhra Pradesh",
+        "A peasant leader in Awadh",
+        "A mill worker from Ahmedabad",
+        "A Khilafat leader from Bengal"
+      ],
+      "answer": 1,
+      "explanation": "Baba Ramchandra was an important leader of the peasant movement in Awadh. He organised peasants against oppressive landlords, high rents and forced labour."
+    },
+    {
+      "text": "What was the main demand of the tribal peasants in the Gudem Hills of Andhra Pradesh?",
+      "choices": [
+        "Restoration of British forest laws",
+        "Right to enter forests, graze cattle and collect forest produce",
+        "Increase in land revenue",
+        "Complete privatisation of forests"
+      ],
+      "answer": 1,
+      "explanation": "The colonial government had restricted tribal communities' access to forests, affecting their traditional livelihoods. Tribal peasants in the Gudem Hills demanded rights to enter forests, graze cattle and collect forest produce."
+    },
+    {
+      "text": "Who led the tribal rebellion in the Gudem Hills of Andhra Pradesh?",
+      "choices": [
+        "Baba Ramchandra",
+        "Alluri Sitarama Raju",
+        "Birsa Munda",
+        "Sardar Vallabhbhai Patel"
+      ],
+      "answer": 1,
+      "explanation": "Alluri Sitarama Raju led the tribal rebellion in the Gudem Hills. He inspired tribal communities to resist colonial forest restrictions and promoted a militant form of struggle, unlike Gandhi's strict commitment to non-violence."
+    },
+    {
+      "text": "What was the main reason for the withdrawal of the Non-Cooperation Movement in 1922?",
+      "choices": [
+        "The British government granted complete independence",
+        "Gandhi believed the movement was becoming violent and people needed training in non-violent struggle",
+        "The Congress was dissolved",
+        "The Khilafat Movement had achieved all its objectives"
+      ],
+      "answer": 1,
+      "explanation": "Gandhi withdrew the movement after the Chauri Chaura incident because violence contradicted his principle of non-violence. He believed that people needed proper training before participating in a mass civil disobedience campaign."
+    },
+    {
+      "text": "Which party was formed in 1923 by C. R. Das and Motilal Nehru?",
+      "choices": [
+        "Muslim League",
+        "Swaraj Party",
+        "Forward Bloc",
+        "Communist Party of India"
+      ],
+      "answer": 1,
+      "explanation": "C. R. Das and Motilal Nehru formed the Swaraj Party in 1923. They wanted to enter legislative councils to oppose British policies from within, after the withdrawal of the Non-Cooperation Movement."
+    },
+    {
+      "text": "Why did the Simon Commission face protests in India in 1928?",
+      "choices": [
+        "It included too many Indian members",
+        "It had no Indian member",
+        "It demanded immediate independence for India",
+        "It abolished provincial legislatures"
+      ],
+      "answer": 1,
+      "explanation": "The Simon Commission was appointed by the British government to examine constitutional reforms in India. Since it had no Indian member, it was widely opposed with the slogan 'Simon Go Back'."
+    },
+    {
+      "text": "At which Congress session was the demand for Purna Swaraj formally adopted?",
+      "choices": [
+        "Calcutta Session, 1920",
+        "Lahore Session, 1929",
+        "Nagpur Session, 1920",
+        "Lucknow Session, 1916"
+      ],
+      "answer": 1,
+      "explanation": "The Lahore Congress session of December 1929, presided over by Jawaharlal Nehru, adopted the demand for Purna Swaraj or complete independence. It authorised the launch of a Civil Disobedience Movement."
+    },
+    {
+      "text": "On which date was Independence Day observed for the first time following the declaration of Purna Swaraj?",
+      "choices": [
+        "15 August 1947",
+        "26 January 1930",
+        "12 March 1930",
+        "6 April 1919"
+      ],
+      "answer": 1,
+      "explanation": "The Congress declared 26 January 1930 as Independence Day. People across India were asked to take a pledge to struggle for complete independence. This date was later adopted as the date of commencement of the Indian Constitution in 1950."
+    },
+    {
+      "text": "Why did Gandhi choose salt as a symbol of protest against British rule?",
+      "choices": [
+        "Salt was consumed only by wealthy people",
+        "Salt was an essential item consumed by rich and poor alike, and the British monopoly affected everyone",
+        "Salt was used only in industries",
+        "Salt production was completely controlled by Indian rulers"
+      ],
+      "answer": 1,
+      "explanation": "Salt was consumed by all sections of society, irrespective of income. The British government's salt tax and monopoly made it an ideal symbol through which Gandhi could unite different social groups against colonial rule."
+    },
+    {
+      "text": "From where did Gandhi begin the famous Salt March in March 1930?",
+      "choices": [
+        "Champaran",
+        "Sabarmati Ashram",
+        "Wardha Ashram",
+        "Jallianwala Bagh"
+      ],
+      "answer": 1,
+      "explanation": "Gandhi began the Salt March from Sabarmati Ashram in Gujarat on 12 March 1930, accompanied by 78 volunteers. The march covered approximately 240 miles to the coastal village of Dandi."
+    },
+    {
+      "text": "On which date did Gandhi break the salt law at Dandi?",
+      "choices": [
+        "12 March 1930",
+        "6 April 1930",
+        "26 January 1930",
+        "5 March 1931"
+      ],
+      "answer": 1,
+      "explanation": "Gandhi reached Dandi on 5 April 1930 and ceremonially violated the salt law on 6 April 1930 by making salt from seawater. This marked the beginning of the Civil Disobedience Movement."
+    },
+    {
+      "text": "What was the central difference between the Non-Cooperation Movement and the Civil Disobedience Movement?",
+      "choices": [
+        "Non-Cooperation involved violence, while Civil Disobedience was peaceful",
+        "Non-Cooperation involved refusing to cooperate with British institutions, while Civil Disobedience involved openly breaking colonial laws",
+        "Both movements involved only participation in elections",
+        "Civil Disobedience was limited to urban workers"
+      ],
+      "answer": 1,
+      "explanation": "The Non-Cooperation Movement involved withdrawing support from British institutions and goods. The Civil Disobedience Movement went further by openly violating colonial laws, such as the salt law, refusing taxes and breaking forest regulations."
+    },
+    {
+      "text": "Which of the following activities was undertaken during the Civil Disobedience Movement?",
+      "choices": [
+        "Paying all taxes without protest",
+        "Breaking salt laws, refusing revenue and boycotting foreign cloth",
+        "Supporting British monopoly over salt",
+        "Encouraging participation in colonial government without protest"
+      ],
+      "answer": 1,
+      "explanation": "People participated by breaking the salt law, manufacturing salt, refusing to pay certain taxes and revenue, violating forest laws and boycotting foreign cloth. These actions directly challenged colonial authority."
+    },
+    {
+      "text": "Which agreement was signed between Mahatma Gandhi and Lord Irwin in March 1931?",
+      "choices": [
+        "Poona Pact",
+        "Gandhi-Irwin Pact",
+        "Lucknow Pact",
+        "Treaty of Versailles"
+      ],
+      "answer": 1,
+      "explanation": "The Gandhi-Irwin Pact was signed on 5 March 1931. Gandhi agreed to suspend the Civil Disobedience Movement and participate in the Second Round Table Conference, while the government agreed to release political prisoners not convicted of violence and allow certain concessions."
+    },
+    {
+      "text": "Why did Gandhi participate in the Second Round Table Conference in London in 1931?",
+      "choices": [
+        "To support permanent British rule",
+        "To discuss constitutional reforms and India's political future",
+        "To demand the restoration of the East India Company",
+        "To negotiate India's entry into the First World War"
+      ],
+      "answer": 1,
+      "explanation": "Under the Gandhi-Irwin Pact, Gandhi agreed to attend the Second Round Table Conference in London. He represented the Congress and sought to negotiate constitutional reforms and political rights for Indians."
+    },
+    {
+      "text": "Why did the Civil Disobedience Movement lose momentum in the cities after its initial phase?",
+      "choices": [
+        "Foreign cloth became unavailable",
+        "Khadi was often more expensive than mass-produced mill cloth and poor people could not afford it",
+        "The British government abolished all taxes",
+        "Urban merchants stopped supporting the Congress entirely"
+      ],
+      "answer": 1,
+      "explanation": "The boycott of foreign cloth initially received strong support. However, khadi was often more expensive than mill-made cloth and poor people could not afford it. As a result, the boycott gradually lost some of its intensity."
+    },
+    {
+      "text": "Which social group of India actively participated in the Civil Disobedience Movement but later became less enthusiastic?",
+      "choices": [
+        "Rich peasantry",
+        "British officials",
+        "European planters",
+        "Colonial army officers"
+      ],
+      "answer": 0,
+      "explanation": "Rich peasant communities such as the Patidars of Gujarat and the Jats of Uttar Pradesh actively participated in the movement. However, their enthusiasm declined when their demands for revenue reduction were not fulfilled and the movement was suspended."
+    },
+    {
+      "text": "Why did rich peasants participate in the Civil Disobedience Movement?",
+      "choices": [
+        "They wanted to increase land revenue",
+        "They were affected by falling agricultural prices and demanded reduction in revenue",
+        "They wanted to abolish all private property",
+        "They supported colonial restrictions on agriculture"
+      ],
+      "answer": 1,
+      "explanation": "The economic depression and falling agricultural prices made it difficult for rich peasants to pay government revenue. They supported the Civil Disobedience Movement because they hoped it would lead to a reduction in revenue demands."
+    },
+    {
+      "text": "Why were poor peasants sometimes reluctant to join the Civil Disobedience Movement?",
+      "choices": [
+        "They had no interest in freedom",
+        "Their demands for rent remission were not fully addressed by the Congress",
+        "They supported high rents",
+        "They were prohibited from attending all public meetings"
+      ],
+      "answer": 1,
+      "explanation": "Poor peasants wanted unpaid rent to landlords to be remitted. The Congress was unwilling to support these demands fully because it did not want to alienate rich peasants and landlords. This created limits to poor peasant participation."
+    },
+    {
+      "text": "Which Indian industrialists supported the Civil Disobedience Movement?",
+      "choices": [
+        "G. D. Birla and Purshottamdas Thakurdas",
+        "Lord Irwin and General Dyer",
+        "Baba Ramchandra and Alluri Sitarama Raju",
+        "Muhammad Ali and Shaukat Ali"
+      ],
+      "answer": 0,
+      "explanation": "Prominent industrialists such as G. D. Birla and Purshottamdas Thakurdas supported the Civil Disobedience Movement. They wanted protection against foreign imports and a favourable business environment."
+    },
+    {
+      "text": "Why did many industrial workers not participate in the Civil Disobedience Movement in large numbers?",
+      "choices": [
+        "The Congress was unwilling to include workers' demands fully in its programme",
+        "All industrial workers supported the British government",
+        "Industrial workers were prohibited from living in cities",
+        "The movement demanded the abolition of Indian industries"
+      ],
+      "answer": 0,
+      "explanation": "Industrial workers participated selectively in strikes and protests, but the Congress did not want to alienate industrialists. Consequently, workers' demands concerning wages and working conditions were not fully incorporated into the national movement."
+    },
+    {
+      "text": "Which organisation was formed by Dr B. R. Ambedkar in 1930 to organise the Depressed Classes?",
+      "choices": [
+        "Swaraj Party",
+        "Depressed Classes Association",
+        "Muslim League",
+        "Forward Bloc"
+      ],
+      "answer": 1,
+      "explanation": "Dr B. R. Ambedkar organised the Depressed Classes Association in 1930 to represent the interests of Dalits and other oppressed communities. He demanded political safeguards and separate electorates for the Depressed Classes."
+    },
+    {
+      "text": "What was the main issue of disagreement between Mahatma Gandhi and Dr B. R. Ambedkar at the Second Round Table Conference?",
+      "choices": [
+        "The use of khadi",
+        "Separate electorates for the Depressed Classes",
+        "The salt tax",
+        "The abolition of the British monarchy"
+      ],
+      "answer": 1,
+      "explanation": "Ambedkar demanded separate electorates for the Depressed Classes to secure independent political representation. Gandhi opposed this because he believed separate electorates would divide Hindu society. Their disagreement led to negotiations resulting in the Poona Pact."
+    },
+    {
+      "text": "What was the outcome of the Poona Pact of September 1932?",
+      "choices": [
+        "Separate electorates for the Depressed Classes were introduced",
+        "Reserved seats for the Depressed Classes were provided within joint electorates",
+        "The Civil Disobedience Movement was immediately restarted",
+        "The British government withdrew from India"
+      ],
+      "answer": 1,
+      "explanation": "The Poona Pact of 1932 provided reserved seats for the Depressed Classes in provincial and central legislative councils, to be elected through joint electorates. It was signed between Dr B. R. Ambedkar and representatives of Gandhi."
+    },
+    {
+      "text": "Why did many Muslim political leaders become less enthusiastic about the Civil Disobedience Movement?",
+      "choices": [
+        "They believed the movement supported the British government",
+        "Some felt that their political interests were not adequately protected and communal tensions had increased",
+        "They wanted to abolish all political rights",
+        "They opposed every form of constitutional reform"
+      ],
+      "answer": 1,
+      "explanation": "After the decline of the Khilafat and Non-Cooperation movements, communal tensions increased. Some Muslim leaders feared that a Hindu-majority political structure might not adequately protect Muslim political interests. Disagreements over representation contributed to their limited participation."
+    },
+    {
+      "text": "What did the image of Bharat Mata symbolise in the Indian nationalist movement?",
+      "choices": [
+        "British imperial authority",
+        "The personification of the Indian nation as a mother figure",
+        "The authority of Indian princely states",
+        "The division of India into provinces"
+      ],
+      "answer": 1,
+      "explanation": "Bharat Mata became a powerful symbol of the Indian nation. The image encouraged devotion to the motherland and helped create a feeling of collective national belonging among Indians."
+    },
+    {
+      "text": "Who painted the famous image of Bharat Mata in 1905?",
+      "choices": [
+        "Rabindranath Tagore",
+        "Abanindranath Tagore",
+        "Nandalal Bose",
+        "Raja Ravi Varma"
+      ],
+      "answer": 1,
+      "explanation": "Abanindranath Tagore painted the famous image of Bharat Mata in 1905. The figure was depicted as an ascetic woman, calm, composed and spiritual, holding symbols associated with learning, food and clothing."
+    },
+    {
+      "text": "What was the significance of folk songs, legends and national symbols in the Indian nationalist movement?",
+      "choices": [
+        "They encouraged people to forget their shared past",
+        "They helped create a sense of collective identity and belonging",
+        "They promoted British cultural superiority",
+        "They weakened national consciousness"
+      ],
+      "answer": 1,
+      "explanation": "Nationalists used folk songs, legends, symbols and reinterpretations of history to create a common sense of national identity. These cultural elements helped people imagine themselves as members of a shared Indian nation."
+    },
+    {
+      "text": "Why did the reinterpretation of Indian history become important during the nationalist movement?",
+      "choices": [
+        "To prove that India had no historical achievements",
+        "To develop pride in India's past and challenge colonial claims of Indian backwardness",
+        "To promote British rule",
+        "To discourage national unity"
+      ],
+      "answer": 1,
+      "explanation": "Nationalists highlighted India's ancient achievements in art, architecture, science, mathematics, religion and culture. This helped counter colonial claims that Indians were incapable of governing themselves and encouraged national pride."
+    },
+    {
+      "text": "Which of the following best describes the participation of women in the Civil Disobedience Movement?",
+      "choices": [
+        "Women remained completely absent from the movement",
+        "Women participated in protests, picketing and salt-making activities",
+        "Women were permitted to participate only in elections",
+        "Women participated exclusively as government officials"
+      ],
+      "answer": 1,
+      "explanation": "Women participated in large numbers in the Civil Disobedience Movement. They organised demonstrations, manufactured salt, picketed foreign cloth and liquor shops and joined marches. However, Congress leadership did not give women equal positions of political authority."
+    },
+    {
+      "text": "Which of the following correctly explains the concept of collective belonging in Indian nationalism?",
+      "choices": [
+        "It depended only on the adoption of one language",
+        "It developed through shared struggles, cultural symbols, history and national traditions",
+        "It required the complete disappearance of regional identities",
+        "It was created only by British administrative policies"
+      ],
+      "answer": 1,
+      "explanation": "A sense of collective belonging developed through shared experiences of anti-colonial struggle, cultural symbols, folk traditions, reinterpretation of history and the image of Bharat Mata. These elements helped different communities imagine themselves as part of one nation."
+    },
+    {
+      "text": "Which statement best explains why nationalism in India was not experienced in exactly the same way by every social group?",
+      "choices": [
+        "All Indians had identical economic and political interests",
+        "Different groups joined the national movement with their own aspirations, grievances and expectations",
+        "Only urban elites participated in nationalism",
+        "The Congress prohibited participation by peasants and workers"
+      ],
+      "answer": 1,
+      "explanation": "Peasants, tribals, workers, business groups, women and different religious communities participated with their own expectations. Their interpretations of Swaraj often differed, showing that Indian nationalism was a broad but diverse movement."
+    }
+  ]
+},
+
+{
+  "id": "making_of_a_global_world_class10",
+  "title": "HISTORY The Making of a Global World - EASY ",
+  "subject": "social studies",
+  "minutes": 50,
+  "questions": [
+    {
+      "text": "What does the term 'globalisation' primarily refer to?",
+      "choices": [
+        "Isolation of countries from one another",
+        "Integration and interconnectedness of economies, societies and cultures across the world",
+        "Complete abolition of international trade",
+        "Political domination by a single country"
+      ],
+      "answer": 1,
+      "explanation": "Globalisation refers to the growing interconnectedness of countries through trade, migration, investment, technology and cultural exchange. However, globalisation is not a purely modern phenomenon; its roots can be traced to earlier periods of human history."
+    },
+    {
+      "text": "Which of the following best describes the pre-modern world?",
+      "choices": [
+        "People and goods never travelled across continents",
+        "Trade, migration, cultural exchange and movement of ideas connected distant regions",
+        "International trade was controlled by modern multinational companies",
+        "All societies had identical cultures"
+      ],
+      "answer": 1,
+      "explanation": "Even before modern globalisation, people travelled across long distances for trade, religious purposes, employment and adventure. These movements connected distant regions and encouraged the exchange of goods, ideas, technologies and cultures."
+    },
+    {
+      "text": "What were the Silk Routes?",
+      "choices": [
+        "Railway routes connecting Europe and Asia",
+        "A network of trade routes connecting Asia with Europe and northern Africa",
+        "Sea routes used exclusively by European traders",
+        "Military roads constructed during the First World War"
+      ],
+      "answer": 1,
+      "explanation": "The Silk Routes were a network of land and sea routes connecting Asia with Europe and northern Africa. They facilitated the exchange of silk, textiles, spices, precious metals, religious ideas and cultural practices."
+    },
+    {
+      "text": "Why were the Silk Routes significant in world history?",
+      "choices": [
+        "They carried only silk and no other products",
+        "They connected different civilisations through trade, culture and religion",
+        "They prevented the movement of religious ideas",
+        "They were used only for military purposes"
+      ],
+      "answer": 1,
+      "explanation": "The Silk Routes were important because they connected distant civilisations. Along with goods, they facilitated the movement of religions, artistic traditions, technologies and ideas, demonstrating the existence of global connections long before modern times."
+    },
+    {
+      "text": "Which of the following religions spread through the Silk Routes?",
+      "choices": [
+        "Buddhism",
+        "Only Christianity",
+        "Only Judaism",
+        "None of the above"
+      ],
+      "answer": 0,
+      "explanation": "Buddhism spread from eastern India to several regions of Asia through merchants, travellers and Buddhist missionaries. Religious ideas travelled alongside commercial goods through the Silk Routes."
+    },
+    {
+      "text": "Which of the following food items originated in the Americas and later became common in different parts of the world?",
+      "choices": [
+        "Rice",
+        "Potato",
+        "Wheat",
+        "Millet"
+      ],
+      "answer": 1,
+      "explanation": "Potatoes originated in the Americas and were introduced to Europe and other parts of the world after the discovery of the Americas. Other American crops included maize, tomatoes, chillies, sweet potatoes and groundnuts."
+    },
+    {
+      "text": "Which explorer's voyages connected the Americas with European exploration and expansion?",
+      "choices": [
+        "Vasco da Gama",
+        "Christopher Columbus",
+        "Marco Polo",
+        "James Cook"
+      ],
+      "answer": 1,
+      "explanation": "Christopher Columbus reached the Americas in 1492 while searching for a sea route to Asia. His voyages opened the way for European conquest, colonisation and large-scale exchange between the Old World and the Americas."
+    },
+    {
+      "text": "Why did the introduction of potatoes and other American crops have a major impact on Europe?",
+      "choices": [
+        "They immediately replaced all European crops",
+        "They improved diets and helped poor people survive during periods of food shortage",
+        "They reduced agricultural production everywhere",
+        "They were consumed only by wealthy Europeans"
+      ],
+      "answer": 1,
+      "explanation": "American crops such as potatoes and maize improved diets and increased food availability. Potatoes were particularly important because they could provide substantial nutrition and helped poor Europeans survive during periods of food shortage."
+    },
+    {
+      "text": "What was the significance of the introduction of new crops in different parts of the world?",
+      "choices": [
+        "It reduced cultural exchange",
+        "It transformed diets and agricultural practices",
+        "It ended international trade",
+        "It prevented population growth"
+      ],
+      "answer": 1,
+      "explanation": "The movement of crops across continents transformed food habits, agriculture and population patterns. For example, American crops such as potatoes and maize became important food sources in Europe, Africa and Asia."
+    },
+    {
+      "text": "Which disease played a major role in the European conquest of the Americas?",
+      "choices": [
+        "Malaria",
+        "Smallpox",
+        "Cholera",
+        "Tuberculosis"
+      ],
+      "answer": 1,
+      "explanation": "Smallpox was a major factor in the conquest of the Americas. Indigenous populations had little immunity to the disease, which spread rapidly and devastated communities, weakening their ability to resist European conquest."
+    },
+    {
+      "text": "Why were European conquerors able to establish control over large parts of the Americas relatively quickly?",
+      "choices": [
+        "Indigenous populations voluntarily surrendered all their land",
+        "European military advantages and diseases such as smallpox weakened indigenous populations",
+        "Europeans had no military advantages",
+        "The Americas had no established societies"
+      ],
+      "answer": 1,
+      "explanation": "European conquest was facilitated by military advantages, firearms, horses and the devastating impact of diseases such as smallpox. Indigenous communities lacked immunity to these diseases, resulting in enormous population losses."
+    },
+    {
+      "text": "What was the importance of precious metals from the Americas for Europe?",
+      "choices": [
+        "They ended European commercial expansion",
+        "They financed European trade and strengthened economic activities",
+        "They were used only for religious ceremonies",
+        "They reduced the importance of international trade"
+      ],
+      "answer": 1,
+      "explanation": "The discovery of gold and silver mines in the Americas, especially in Peru and Mexico, increased European wealth. Precious metals helped finance European trade with Asia and contributed to the expansion of global commercial networks."
+    },
+    {
+      "text": "What was the main feature of the nineteenth-century global economy?",
+      "choices": [
+        "Complete disappearance of international trade",
+        "Growing integration through trade, labour migration and capital flows",
+        "The abolition of overseas migration",
+        "Complete independence of all economies"
+      ],
+      "answer": 1,
+      "explanation": "The nineteenth-century global economy became increasingly interconnected through the movement of goods, labour and capital. Industrialisation, technological improvements and colonial expansion accelerated these connections."
+    },
+    {
+      "text": "Which three types of flows were central to the development of the nineteenth-century global economy?",
+      "choices": [
+        "Trade in goods, labour migration and movement of capital",
+        "Only military movements",
+        "Only religious migration",
+        "Movement of political leaders, soldiers and diplomats"
+      ],
+      "answer": 0,
+      "explanation": "The nineteenth-century global economy was characterised by three major types of flows: the flow of trade in goods, the flow of labour through migration and the flow of capital through investments and loans. These interconnected movements shaped the global economy."
+    },
+    {
+      "text": "What were the Corn Laws in Britain?",
+      "choices": [
+        "Laws restricting the import of industrial machinery",
+        "Laws imposing restrictions and duties on the import of corn",
+        "Laws abolishing agricultural production",
+        "Laws regulating the export of British textiles"
+      ],
+      "answer": 1,
+      "explanation": "The Corn Laws were laws in Britain that restricted the import of corn to protect domestic agricultural producers. They kept food prices high and benefited landlords, but increased the cost of living for industrial workers and other consumers."
+    },
+    {
+      "text": "Why were the Corn Laws abolished in Britain?",
+      "choices": [
+        "To increase food prices further",
+        "Industrialists and urban consumers demanded cheaper food and free trade",
+        "To stop all agricultural imports",
+        "To protect landlords from competition"
+      ],
+      "answer": 1,
+      "explanation": "Industrialists and urban dwellers opposed the Corn Laws because they increased food prices and raised the cost of living. Their abolition allowed cheaper food imports, supporting industrial development and the expansion of free trade."
+    },
+    {
+      "text": "What was one major consequence of the abolition of the Corn Laws?",
+      "choices": [
+        "Food imports into Britain declined completely",
+        "Food could be imported more cheaply, reducing pressure on domestic prices",
+        "British agriculture became the only source of food",
+        "International trade came to a halt"
+      ],
+      "answer": 1,
+      "explanation": "After the Corn Laws were abolished, food could be imported more cheaply from other countries. British consumers benefited from lower food prices, while domestic farmers faced increased competition from imported agricultural products."
+    },
+    {
+      "text": "Why did large areas of agricultural land begin to be cultivated in Eastern Europe, Russia, America and Australia during the nineteenth century?",
+      "choices": [
+        "To reduce agricultural production",
+        "To supply food to industrialising European countries",
+        "To replace all industrial production",
+        "To stop international migration"
+      ],
+      "answer": 1,
+      "explanation": "The abolition of trade restrictions and growing demand for food in industrialising Europe encouraged the cultivation of new agricultural lands in regions such as America, Australia and Eastern Europe. These regions became important food suppliers to global markets."
+    },
+    {
+      "text": "Which technological development helped transform long-distance international trade in the nineteenth century?",
+      "choices": [
+        "The disappearance of steam engines",
+        "Railways, steamships and telegraph",
+        "The abolition of roads",
+        "The decline of communication systems"
+      ],
+      "answer": 1,
+      "explanation": "Railways, steamships and telegraph improved transportation and communication. They reduced travel time, lowered transport costs and allowed goods and information to move more rapidly across continents and oceans."
+    },
+    {
+      "text": "What was the impact of refrigerated ships on international food trade?",
+      "choices": [
+        "They prevented the transportation of meat",
+        "They allowed perishable food items to be transported over long distances",
+        "They increased food spoilage",
+        "They ended agricultural exports"
+      ],
+      "answer": 1,
+      "explanation": "Refrigerated ships enabled the transportation of perishable goods such as meat over long distances. This reduced spoilage and transport costs, allowing people in Europe to consume fresh meat imported from distant countries."
+    },
+    {
+      "text": "How did the development of refrigerated transport affect European consumers?",
+      "choices": [
+        "Meat became more expensive because of spoilage",
+        "Meat became cheaper and more accessible",
+        "Meat imports completely stopped",
+        "Only preserved food could be consumed"
+      ],
+      "answer": 1,
+      "explanation": "Refrigerated transport reduced the cost of importing meat from distant regions. As a result, meat became more affordable for ordinary European consumers and improved their diets."
+    },
+    {
+      "text": "What was indentured labour?",
+      "choices": [
+        "Voluntary unpaid religious service",
+        "A system of labour under a contract for a specified period, often involving harsh conditions",
+        "Permanent government employment",
+        "A system of agricultural ownership"
+      ],
+      "answer": 1,
+      "explanation": "Indentured labour involved workers signing contracts to work for a specified period, often in overseas plantations. Although presented as a system of free labour, workers frequently faced harsh conditions, low wages, restrictions on movement and exploitation."
+    },
+    {
+      "text": "Why were Indian workers sent overseas under the indentured labour system?",
+      "choices": [
+        "They were recruited only for government administrative jobs",
+        "They were recruited to work on plantations, mines and construction projects",
+        "They were sent exclusively for military training",
+        "They were recruited to establish universities"
+      ],
+      "answer": 1,
+      "explanation": "Indian indentured labourers were recruited to work on plantations, mines and infrastructure projects in overseas colonies. Major destinations included Mauritius, Fiji, Trinidad, Guyana and Suriname."
+    },
+    {
+      "text": "Which region of India supplied a large number of indentured labourers during the nineteenth century?",
+      "choices": [
+        "Punjab and Kashmir only",
+        "Eastern Uttar Pradesh, Bihar and central India",
+        "Only the coastal regions of Kerala",
+        "Only the Himalayan region"
+      ],
+      "answer": 1,
+      "explanation": "A large number of indentured labourers came from eastern Uttar Pradesh, Bihar, central India and dry districts of Tamil Nadu. Poverty, indebtedness, unemployment and declining opportunities pushed many people to migrate."
+    },
+    {
+      "text": "What was the main reason behind the recruitment of Indian indentured labourers?",
+      "choices": [
+        "The abolition of colonial plantations",
+        "Labour shortages in overseas plantations and the demand for cheap workers",
+        "The decline of international trade",
+        "The expansion of Indian political institutions"
+      ],
+      "answer": 1,
+      "explanation": "After the abolition of slavery, plantation owners in various colonies needed a new source of cheap labour. Indian workers were recruited under indentured contracts to meet labour requirements in plantations and other colonial enterprises."
+    },
+    {
+      "text": "Why was the indentured labour system often described as a 'new system of slavery'?",
+      "choices": [
+        "Workers enjoyed complete freedom and high wages",
+        "Workers faced exploitation, harsh conditions and restrictions on movement",
+        "Workers were given permanent land ownership",
+        "Workers controlled plantation administration"
+      ],
+      "answer": 1,
+      "explanation": "Although indentured labour was based on contracts, workers frequently experienced conditions resembling slavery. They faced low wages, harsh working conditions, restrictions on movement and severe punishment for violating contracts."
+    },
+    {
+      "text": "In which year was the system of indentured labour from India abolished?",
+      "choices": [
+        "1857",
+        "1917",
+        "1929",
+        "1947"
+      ],
+      "answer": 1,
+      "explanation": "The Indian indentured labour system was abolished in 1917 after growing criticism of its exploitative nature and pressure from Indian nationalists and social reformers."
+    },
+    {
+      "text": "Which term was commonly used for Indian indentured labourers in the Caribbean?",
+      "choices": [
+        "Zamindars",
+        "Girmitiyas",
+        "Ryots",
+        "Taluqdars"
+      ],
+      "answer": 1,
+      "explanation": "Indian indentured labourers in the Caribbean were often called Girmitiyas. The term came from the word agreement, which workers pronounced as girmit. It referred to the contracts they signed before leaving India."
+    },
+    {
+      "text": "What was the role of Indian bankers and traders in the nineteenth-century global economy?",
+      "choices": [
+        "They completely avoided overseas trade",
+        "They financed trade and invested in commercial activities across regions",
+        "They worked only for the British military",
+        "They prohibited the movement of capital"
+      ],
+      "answer": 1,
+      "explanation": "Indian bankers and traders played an important role in financing trade across Asia and beyond. Groups such as Shikaripuri shroffs and Nattukottai Chettiars provided credit and financial services to traders and agricultural producers."
+    },
+    {
+      "text": "Who were the Shikaripuri shroffs and Nattukottai Chettiars?",
+      "choices": [
+        "Indian industrial workers",
+        "Indian bankers and traders who financed overseas trade",
+        "British military officers",
+        "European plantation owners"
+      ],
+      "answer": 1,
+      "explanation": "Shikaripuri shroffs and Nattukottai Chettiars were important Indian banking communities. They financed export agriculture and trade in Central and Southeast Asia and used indigenous financial systems to facilitate international business."
+    },
+    {
+      "text": "What was the impact of colonial rule on Indian trade during the nineteenth century?",
+      "choices": [
+        "India became completely independent in trade policy",
+        "India increasingly exported raw materials and imported manufactured goods from Britain",
+        "India stopped exporting agricultural products",
+        "Indian industries completely replaced British industries"
+      ],
+      "answer": 1,
+      "explanation": "Under colonial rule, India's trade increasingly served British economic interests. India exported raw materials such as cotton, jute and indigo, while importing British manufactured goods, especially textiles."
+    },
+    {
+      "text": "What was the main significance of the opening of the Suez Canal in 1869?",
+      "choices": [
+        "It increased the distance between Europe and Asia",
+        "It reduced the distance and cost of sea travel between Europe and Asia",
+        "It ended European trade with India",
+        "It prevented steamships from entering the Indian Ocean"
+      ],
+      "answer": 1,
+      "explanation": "The Suez Canal connected the Mediterranean Sea with the Red Sea and provided a shorter sea route between Europe and Asia. It reduced transportation time and costs and strengthened European commercial and colonial control over Asian territories."
+    },
+    {
+      "text": "What was the main objective of European colonial powers in Africa during the late nineteenth century?",
+      "choices": [
+        "To promote complete political independence",
+        "To obtain control over land, labour and natural resources",
+        "To eliminate international trade",
+        "To stop the extraction of minerals"
+      ],
+      "answer": 1,
+      "explanation": "European powers sought to control African territories for their natural resources, agricultural potential and labour. Colonial rule transformed African economies and societies to serve European commercial interests."
+    },
+    {
+      "text": "What was Rinderpest?",
+      "choices": [
+        "A disease affecting wheat crops",
+        "A fast-spreading cattle plague",
+        "A human respiratory disease",
+        "A disease affecting coffee plantations"
+      ],
+      "answer": 1,
+      "explanation": "Rinderpest was a devastating cattle plague that spread across Africa in the late nineteenth century. It killed a large proportion of cattle and severely affected African livelihoods and economic activities."
+    },
+    {
+      "text": "How did Rinderpest enter Africa in the late nineteenth century?",
+      "choices": [
+        "Through European tourists",
+        "Through infected cattle imported from Asia to feed Italian soldiers",
+        "Through the export of African coffee",
+        "Through railway construction"
+      ],
+      "answer": 1,
+      "explanation": "Rinderpest was introduced into Africa in the late 1880s through infected cattle imported from British Asia to feed Italian soldiers invading Eritrea. The disease spread rapidly across the continent."
+    },
+    {
+      "text": "What was the major consequence of Rinderpest in Africa?",
+      "choices": [
+        "It increased the number of cattle",
+        "It destroyed cattle populations and weakened African livelihoods",
+        "It improved agricultural productivity",
+        "It ended European colonialism"
+      ],
+      "answer": 1,
+      "explanation": "Rinderpest killed approximately 90 per cent of cattle in affected areas. Since cattle were essential for livelihoods, agriculture and transport, the disease devastated African communities and increased their dependence on colonial labour markets."
+    },
+    {
+      "text": "How did European colonial powers benefit from the destruction caused by Rinderpest?",
+      "choices": [
+        "They lost all access to African resources",
+        "The destruction of cattle weakened African resistance and made people dependent on wage labour",
+        "They were forced to withdraw from Africa",
+        "African communities became economically independent"
+      ],
+      "answer": 1,
+      "explanation": "The destruction of cattle weakened African communities economically. As people lost their livestock and livelihoods, they were pushed into wage labour, allowing European colonial powers to obtain a more dependable supply of cheap workers for mines and plantations."
+    },
+    {
+      "text": "Which event triggered the Great Depression of 1929?",
+      "choices": [
+        "The Russian Revolution",
+        "The collapse of the US stock market and the wider financial crisis",
+        "The opening of the Suez Canal",
+        "The First World War"
+      ],
+      "answer": 1,
+      "explanation": "The Great Depression began around 1929, with the collapse of the US stock market being a major trigger. It developed into a worldwide economic crisis characterised by falling production, employment, prices and international trade."
+    },
+    {
+      "text": "What was one of the major consequences of the Great Depression?",
+      "choices": [
+        "Global trade expanded rapidly",
+        "Agricultural prices and industrial production declined sharply",
+        "Unemployment disappeared",
+        "International investment increased everywhere"
+      ],
+      "answer": 1,
+      "explanation": "The Great Depression caused a sharp decline in agricultural prices, industrial production and employment. International trade contracted, businesses failed and millions of people experienced economic hardship."
+    },
+    {
+      "text": "Why were Indian peasants severely affected by the Great Depression?",
+      "choices": [
+        "Agricultural prices increased rapidly",
+        "Agricultural prices fell while peasants continued to face revenue obligations",
+        "The British government abolished all agricultural taxes",
+        "India stopped exporting agricultural products"
+      ],
+      "answer": 1,
+      "explanation": "Indian peasants suffered because agricultural prices fell sharply, reducing their incomes. However, colonial land revenue demands remained high, forcing many peasants to sell assets, borrow money and deepen their indebtedness."
+    },
+    {
+      "text": "How did the Great Depression affect Indian exports and imports?",
+      "choices": [
+        "Both increased continuously",
+        "Both declined substantially",
+        "Exports increased while imports disappeared",
+        "There was no significant effect"
+      ],
+      "answer": 1,
+      "explanation": "India's exports and imports nearly halved between 1928 and 1934. Falling demand, declining prices and the contraction of international trade severely affected India's economy."
+    },
+    {
+      "text": "Which Indian community was particularly affected by the decline in agricultural prices during the Great Depression?",
+      "choices": [
+        "Peasants and agricultural producers",
+        "British administrators",
+        "European tourists",
+        "Colonial military officers"
+      ],
+      "answer": 0,
+      "explanation": "Peasants and agricultural producers suffered greatly because their agricultural incomes declined while many obligations, including revenue payments and debt repayments, continued. Export-oriented producers were particularly vulnerable."
+    },
+    {
+      "text": "What was the Bretton Woods Conference held in 1944 intended to achieve?",
+      "choices": [
+        "To establish European colonial empires",
+        "To create an international monetary system and promote post-war economic stability",
+        "To abolish international financial institutions",
+        "To restart the First World War"
+      ],
+      "answer": 1,
+      "explanation": "The Bretton Woods Conference was held in July 1944 in New Hampshire, USA. It established the framework for a post-war international monetary system aimed at promoting economic stability, international trade and reconstruction."
+    },
+    {
+      "text": "Which two institutions were established under the Bretton Woods system?",
+      "choices": [
+        "WTO and UNESCO",
+        "International Monetary Fund and World Bank",
+        "United Nations and NATO",
+        "ILO and WHO"
+      ],
+      "answer": 1,
+      "explanation": "The Bretton Woods system led to the establishment of the International Monetary Fund (IMF) and the International Bank for Reconstruction and Development (IBRD), commonly known as the World Bank. These institutions supported monetary stability and post-war reconstruction and development."
+    },
+    {
+      "text": "What was the main role of the International Monetary Fund under the Bretton Woods system?",
+      "choices": [
+        "To regulate international education",
+        "To maintain monetary stability and address balance of payments problems",
+        "To control all agricultural production",
+        "To establish military alliances"
+      ],
+      "answer": 1,
+      "explanation": "The IMF was established to promote international monetary cooperation and exchange-rate stability. It also provided financial assistance to countries experiencing balance of payments difficulties."
+    },
+    {
+      "text": "What was the main purpose of the World Bank after the Second World War?",
+      "choices": [
+        "To finance military expansion",
+        "To support reconstruction and economic development",
+        "To impose colonial rule",
+        "To regulate religious institutions"
+      ],
+      "answer": 1,
+      "explanation": "The World Bank was initially created to finance the reconstruction of war-damaged economies and later expanded its role towards development projects in poorer countries."
+    },
+    {
+      "text": "What was the significance of the post-war economic order established after the Second World War?",
+      "choices": [
+        "It promoted economic isolation",
+        "It aimed to establish international economic stability and cooperation",
+        "It abolished all international financial institutions",
+        "It ended the movement of capital"
+      ],
+      "answer": 1,
+      "explanation": "The post-war economic order aimed to prevent the financial instability and economic crises associated with the interwar period. It encouraged international cooperation, stable exchange rates, reconstruction and economic growth."
+    },
+    {
+      "text": "Which of the following best explains why the period after the Second World War saw rapid economic growth in many Western countries?",
+      "choices": [
+        "Complete absence of international trade",
+        "Economic reconstruction, technological progress, increased production and expanding international trade",
+        "The end of industrialisation",
+        "The abolition of all government economic policies"
+      ],
+      "answer": 1,
+      "explanation": "The post-war decades witnessed rapid growth in many Western economies due to reconstruction, technological development, mass production, rising incomes and expanding international trade. The Bretton Woods framework also contributed to economic stability."
+    }
+  ]
 }
+
+
   ]
 };
 
@@ -1653,7 +3405,8 @@ const SUBJECTS = [
   { id: "physics", title: "Physics", icon: "⚛", description: "Motion, electricity, magnetism and more" },
   { id: "chemistry", title: "Chemistry", icon: "⚗", description: "Explore reactions, elements and compounds" },
   { id: "biology", title: "Biology", icon: "🧬", description: "Study life, cells and living systems" },
-  { id: "maths", title: "Maths", icon: "∑", description: "Practise numbers, algebra and geometry" }
+  { id: "maths", title: "Maths", icon: "∑", description: "Practise numbers, algebra and geometry" },
+  { id: "social studies", title: "Social Studies", icon: "📖", description: "Practise History & civics, geography, environment and economics " }
 ];
 const homeView = document.getElementById("home-view");
 const testView = document.getElementById("test-view");
@@ -1669,16 +3422,22 @@ let answers = [];
 let currentQuestion = 0;
 let secondsLeft = 0;
 let timerId = null;
+let totalTimerId = null;
 let deadline = 0;
+let quizStartedAt = 0;
+let totalDeadline = 0;
+let totalSecondsLeft = 0;
+let submissionNote = "";
 let submitted = false;
 const REVIEW_UNLOCK_SECONDS = 25;
 const MARKS_PER_CORRECT = 4;
 const WRONG_MARKS = 1; // One quarter of a 4-mark question.
-const HOST_DELETE_PASSWORD = "alskdjfh";
+const HOST_DELETE_PASSWORD = "alsk";
 const HOST_ANSWER_PIN = "214365";
 let questionSeconds = [];
 let questionReady = [];
 let activeQuestionOrder = [];
+let activeOptionOrders = [];
 let pendingHostTopic = null;
 let questionStartedAt = 0;
 let questionTimeAtStart = 0;
@@ -1718,6 +3477,24 @@ function makeQuestionOrder(topic) {
     if (order.every((index, position) => index === previous[position])) {
       [order[0], order[1]] = [order[1], order[0]];
     }
+  }
+  return order;
+}
+
+// Shuffle answer choices too, while making a repeat of the prior order extremely unlikely.
+function makeOptionOrder(count, previous) {
+  const shuffle = () => {
+    const order = Array.from({ length: count }, (_, index) => index);
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  };
+  let order = shuffle();
+  if (Array.isArray(previous) && previous.length === count && count > 1 &&
+      order.every((value, index) => value === previous[index])) {
+    [order[0], order[1]] = [order[1], order[0]];
   }
   return order;
 }
@@ -1851,7 +3628,7 @@ function renderTopics() {
 
     const info = document.createElement("p");
     info.className = "mt-2 text-sm text-gray-500";
-    info.textContent = `${topic.questions.length} questions · Submit any time · New order every attempt`;
+    info.textContent = `${topic.questions.length} questions · ${topic.minutes} minutes · New order every attempt`;
 
     const button = document.createElement("button");
     button.className = "mt-5 rounded-xl bg-blue-600 px-5 py-3 font-bold text-white";
@@ -1860,7 +3637,7 @@ function renderTopics() {
       selectedTopic = topic;
       document.getElementById("dialog-title").textContent = topic.title;
       document.getElementById("dialog-info").textContent =
-        `${topic.questions.length} questions · Submit any time · New order every attempt`;
+        `${topic.questions.length} questions · ${topic.minutes} minutes total · Submit early whenever you are ready`;
       startDialog.showModal();
     });
 
@@ -1962,7 +3739,12 @@ function renderResults() {
       ? "Date unavailable"
       : parsedDate.toLocaleString();
 
-    row.append(topic, score, status, date);
+    const duration = document.createElement("span");
+    duration.className = "text-sm text-gray-400";
+    const elapsed = Number(result.elapsedSeconds);
+    duration.textContent = `Time taken: ${Number.isFinite(elapsed) && elapsed >= 0 ? formatTime(Math.floor(elapsed)) : "Not recorded"}`;
+
+    row.append(topic, score, status, duration, date);
     container.appendChild(row);
   }
 }
@@ -1978,9 +3760,20 @@ function startTest() {
 
   const sourceTopic = selectedTopic;
   activeQuestionOrder = makeQuestionOrder(sourceTopic);
+  const previousAttempt = readResults().slice().reverse().find(result => result.topicId === sourceTopic.id);
+  activeOptionOrders = sourceTopic.questions.map((question, index) =>
+    makeOptionOrder(question.choices.length, previousAttempt?.optionOrders?.[index]));
   activeTopic = {
     ...sourceTopic,
-    questions: activeQuestionOrder.map(index => sourceTopic.questions[index])
+    questions: activeQuestionOrder.map(originalIndex => {
+      const question = sourceTopic.questions[originalIndex];
+      const optionOrder = activeOptionOrders[originalIndex];
+      return {
+        ...question,
+        choices: optionOrder.map(index => question.choices[index]),
+        answer: optionOrder.indexOf(question.answer)
+      };
+    })
   };
   selectedTopic = null;
   answers = Array(activeTopic.questions.length).fill(null);
@@ -1989,12 +3782,28 @@ function startTest() {
   currentQuestion = 0;
   secondsLeft = REVIEW_UNLOCK_SECONDS;
   submitted = false;
+  quizStartedAt = Date.now();
+  totalSecondsLeft = Math.ceil(sourceTopic.minutes * 60);
+  totalDeadline = quizStartedAt + totalSecondsLeft * 1000;
 
   startDialog.close();
   showView("test");
   history.pushState({ screen: "test" }, "", "#test");
   renderQuestion();
+  updateTotalTimer();
+  clearInterval(totalTimerId);
+  totalTimerId = setInterval(() => {
+    totalSecondsLeft = Math.max(0, Math.ceil((totalDeadline - Date.now()) / 1000));
+    updateTotalTimer();
+    if (totalSecondsLeft <= 0) submitTest(true, "The quiz time limit has ended. Your test was submitted automatically.");
+  }, 250);
   startQuestionClock();
+}
+
+function updateTotalTimer() {
+  document.getElementById("overall-timer").textContent = formatTime(totalSecondsLeft);
+  document.getElementById("overall-clock-label").textContent = "Quiz time left";
+  document.getElementById("overall-timer").classList.toggle("timer-warning", totalSecondsLeft <= 60);
 }
 
 function startQuestionClock() {
@@ -2144,7 +3953,7 @@ function goNext() {
   }
 }
 
-function submitTest() {
+function submitTest(automatic = false, reason = "") {
   if (!activeTopic || submitted) return;
 
   const missing = answers.filter(answer => answer === null).length;
@@ -2152,11 +3961,14 @@ function submitTest() {
     ? `You have attempted ${answers.length - missing} of ${answers.length} questions. Submit now with ${missing} unanswered?`
     : "Submit this test now? You cannot change your answers afterward.";
 
-  if (!confirm(message)) return;
+  if (!automatic && !confirm(message)) return;
+  submissionNote = automatic ? reason : "";
 
   pauseQuestionClock();
   submitted = true;
   clearInterval(timerId);
+  clearInterval(totalTimerId);
+  totalTimerId = null;
   document.getElementById("timer-box").classList.add("hidden");
 
   const correct = answers.reduce((count, answer, index) =>
@@ -2187,6 +3999,9 @@ function submitTest() {
     answerReviewUnlocked,
     questionSeconds: questionSeconds.map(seconds => Math.min(REVIEW_UNLOCK_SECONDS, seconds)),
     questionOrder: activeQuestionOrder.slice(),
+    optionOrders: activeOptionOrders.map(order => order.slice()),
+    elapsedSeconds: Math.max(0, Math.floor((Date.now() - quizStartedAt) / 1000)),
+    submissionReason: submissionNote,
     date: new Date().toISOString()
   };
 
@@ -2198,7 +4013,7 @@ function submitTest() {
     alert("The test is complete, but this browser could not save the result.");
   }
 
-  showReview({ correct, incorrect, unanswered, marks, totalMarks, percentage, passed, answerReviewUnlocked });
+  showReview(result);
   history.pushState({ screen: "review" }, "", "#review");
 }
 
@@ -2237,9 +4052,10 @@ function showReview(result) {
   });
 
   const keyStatus = document.getElementById("answer-key-status");
-  keyStatus.textContent = result.answerReviewUnlocked
+  keyStatus.textContent = (result.submissionReason ? `${result.submissionReason} ` : "") + (result.answerReviewUnlocked
     ? "Answer key and explanations are shown below because you scored over 50% and spent at least 25 seconds on every question."
-    : "Answer key and explanations are hidden. To unlock them, score over 50% and spend at least 25 seconds on every question, including unanswered questions.";
+    : "Answer key and explanations are hidden. To unlock them, score over 50% and spend at least 25 seconds on every question, including unanswered questions.");
+  document.getElementById("host-unlock-review").classList.toggle("hidden", Boolean(result.answerReviewUnlocked));
 
   const container = document.getElementById("review-questions");
   container.replaceChildren();
@@ -2292,6 +4108,7 @@ function showReview(result) {
 
 function returnHome() {
   clearInterval(timerId);
+  clearInterval(totalTimerId);
   activeTopic = null;
   answers = [];
   document.getElementById("timer-box").classList.add("hidden");
@@ -2311,6 +4128,8 @@ function goBack() {
 
   if (confirm("Leave this test? Your current answers will be lost.")) {
     clearInterval(timerId);
+    clearInterval(totalTimerId);
+    totalTimerId = null;
     activeTopic = null;
     answers = [];
     document.getElementById("timer-box").classList.add("hidden");
@@ -2320,6 +4139,22 @@ function goBack() {
     history.pushState({ screen: "home" }, "", "#home");
   }
 }
+
+// Auto-submit when the page becomes hidden (tab switch, app switch, or minimize).
+// Browsers cannot reliably distinguish cheating from an ordinary interruption.
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden" && activeTopic && !submitted) {
+    submitTest(true, "The quiz was submitted automatically because this page was left or hidden.");
+  }
+});
+window.addEventListener("blur", () => {
+  // Some browsers do not report hidden immediately when focus moves to another app.
+  setTimeout(() => {
+    if (!document.hasFocus() && activeTopic && !submitted) {
+      submitTest(true, "The quiz was submitted automatically because the test page lost focus.");
+    }
+  }, 150);
+});
 
 window.addEventListener("popstate", () => {
   if (activeTopic && !submitted) {
@@ -2356,12 +4191,25 @@ document.getElementById("back-subjects").addEventListener("click", () => {
   else resetSubjectSelection();
 });
 
+document.getElementById("home-start-quiz").addEventListener("click", () => {
+  if (currentSubject !== "physics") openSubject("physics");
+  document.getElementById("topic-section").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
 document.getElementById("start-test").addEventListener("click", startTest);
 document.getElementById("previous").addEventListener("click", goPrevious);
 document.getElementById("next").addEventListener("click", goNext);
 document.getElementById("submit").addEventListener("click", () => submitTest(false));
 document.getElementById("back-home").addEventListener("click", goBack);
 document.getElementById("return-home").addEventListener("click", returnHome);
+document.getElementById("host-unlock-review").addEventListener("click", () => {
+  const input = document.getElementById("host-answer-pin");
+  input.value = "";
+  document.getElementById("host-pin-error").classList.add("hidden");
+  pendingHostTopic = null;
+  document.getElementById("host-pin-dialog").showModal();
+  requestAnimationFrame(() => input.focus());
+});
 
 document.getElementById("clear-results").addEventListener("click", () => {
   const dialog = document.getElementById("delete-history-dialog");
@@ -2384,6 +4232,20 @@ document.getElementById("host-pin-form").addEventListener("submit", event => {
   pendingHostTopic = null;
   document.getElementById("host-pin-dialog").close();
   if (topic) renderHostAnswerKey(topic);
+  else if (activeTopic && submitted) {
+    const review = readResults().slice().reverse().find(result =>
+      result.topicId === activeTopic.id && result.studentId === studentId
+    );
+    if (review) {
+      review.answerReviewUnlocked = true;
+      try {
+        const all = readResults();
+        const index = all.findLastIndex ? all.findLastIndex(item => item.date === review.date && item.topicId === review.topicId) : -1;
+        if (index >= 0) { all[index].answerReviewUnlocked = true; localStorage.setItem(STORAGE_KEY, JSON.stringify(all)); }
+      } catch { /* The current review can still be unlocked for this page session. */ }
+      showReview({ ...review, answerReviewUnlocked: true });
+    }
+  }
 });
 
 document.getElementById("cancel-host-pin").addEventListener("click", () => {
